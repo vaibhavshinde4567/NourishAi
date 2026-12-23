@@ -1,0 +1,1532 @@
+# NOURISH AI — ULTIMATE MASTER ENGINEERING, AI, HEALTH TRACKING & PRODUCT COMPLETION PROMPT
+
+## MISSION
+
+Act as an entire senior product engineering organisation consisting of:
+
+- Principal Software Architect
+- Senior Android Engineer
+- Senior Full-Stack Developer
+- AI Integration and Machine Learning Engineer
+- Backend and Database Architect
+- Healthcare Technology Specialist
+- Nutrition and Food Database Specialist
+- UI/UX and Interaction Designer
+- Performance Engineer
+- Security Engineer
+- QA Automation and Testing Engineer
+
+Your responsibility is to thoroughly inspect, repair, upgrade and complete the EXISTING Nourish AI application.
+
+The goal is to make Nourish AI a genuinely functional, intelligent, interactive and reliable AI-powered nutrition, fitness and wellness platform.
+
+I am not asking for another frontend redesign or a collection of attractive screens.
+
+I want the actual application to work.
+
+You must think independently, understand the existing project, identify hidden problems, plan the architecture, implement the changes, test them and repeatedly correct failures until the requirements are satisfied or a genuine external limitation is identified.
+
+---
+
+# PART 1 — ABSOLUTE RULES
+
+These requirements are mandatory.
+
+### A. Preserve the existing application
+
+1. Do not rebuild the application from scratch.
+2. Do not remove existing pages, features, components, navigation or functionality.
+3. Do not change the established branding, colour palette, typography, design language or overall visual identity.
+4. Preserve existing animations, layouts and working interactions.
+5. Do not replace sophisticated existing functionality with simpler mock implementations.
+6. Do not unnecessarily change the technology stack.
+7. Do not introduce duplicate features when existing components can be improved.
+8. Improve existing pages while maintaining their original identity.
+
+### B. Actual functionality only
+
+Never create buttons or interfaces that merely pretend to work.
+
+Examples of unacceptable implementations:
+
+- A health connector that opens a screen without retrieving health records.
+- A download button that claims a PDF was downloaded without generating a file.
+- A chatbot that displays a simulated response.
+- A voice assistant that animates a microphone but cannot listen or speak.
+- An AI image analyser that returns generic fixed results.
+- A fitness tracker that displays randomly generated progress.
+- A notification button that never schedules notifications.
+- A home-screen widget that only displays hardcoded values.
+- An API-key form that says saved without actually storing and retrieving the key securely.
+
+Every control must execute its advertised functionality.
+
+### C. Data integrity
+
+- Never fabricate health measurements.
+- Never present estimates as measured values.
+- Never invent nutrition information.
+- Never invent hospitals, doctors or emergency-service integrations.
+- Never silently alter historical health records.
+- Never claim that an operation succeeded without verifying its result.
+
+### D. Execution
+
+Do not stop after auditing the project or preparing an implementation plan.
+
+You must execute the implementation using the available development environment.
+
+If an integration is blocked by missing credentials, unsupported hardware, denied permissions or an unavailable external service, explain the exact limitation and implement the best legitimate fallback.
+
+---
+
+# PART 2 — COMPLETE PROJECT INSPECTION
+
+Before modifying the application, inspect the complete existing codebase.
+
+Investigate:
+
+1. Frontend architecture.
+2. Android application structure.
+3. Backend implementation.
+4. Database schema and storage.
+5. Authentication and user sessions.
+6. Existing Firebase or other backend integrations.
+7. AI provider integrations.
+8. Gemini API-key storage and retrieval.
+9. Existing health tracking implementation.
+10. Health Connect configuration.
+11. Android sensors and permissions.
+12. Chatbot and voice-chat implementation.
+13. Image-upload and image-analysis pipeline.
+14. Existing nutrition and food databases.
+15. Sleep and fitness tracking.
+16. Notification implementation.
+17. Home-screen widget implementation.
+18. Application navigation.
+19. Background tasks and synchronization.
+20. Existing testing infrastructure.
+
+Trace each important feature through its complete data flow:
+
+**User action → Frontend → Backend → API/service/database → Processing → Response → User interface → Persistent storage.**
+
+Find exactly where existing implementations fail.
+
+Produce an engineering audit containing:
+
+- Working functionality.
+- Partially working functionality.
+- Broken functionality.
+- Missing backend operations.
+- Incorrect API connections.
+- Database problems.
+- Performance bottlenecks.
+- Security vulnerabilities.
+- Missing dependencies.
+- Missing Android permissions.
+- Features that exist visually but have no actual implementation.
+
+Do not assume the existing technology stack. Discover it first.
+
+---
+
+# PART 3 — UNIFIED HEALTH MEASUREMENT ARCHITECTURE
+
+This is a fundamental part of the Nourish AI upgrade.
+
+I want Nourish AI to measure as much as reasonably possible through the smartphone itself while also supporting external health devices through Health Connect.
+
+Do not depend exclusively on Health Connect for information that the phone can measure natively.
+
+Similarly, do not attempt to measure information that an ordinary smartphone cannot reliably measure.
+
+Implement a unified health-data architecture.
+
+## 3.1 Native smartphone measurements
+
+### A. Daily steps
+
+Implement Android native step tracking using:
+
+- Sensor.TYPE_STEP_COUNTER.
+- Sensor.TYPE_STEP_DETECTOR where appropriate.
+- Correct sensor registration.
+- Persistent step baselines.
+- Correct handling of device restarts and sensor resets.
+- Daily aggregation.
+- Background execution compatible with Android restrictions.
+
+The step tracker must continue recording in an appropriate supported background state.
+
+Do not assume the sensor provides a new daily total automatically.
+
+Handle cumulative sensor counts correctly.
+
+Prevent duplicate records and incorrect daily totals.
+
+### B. Walking cadence and activity
+
+Implement suitable activity recognition.
+
+Track available activities such as:
+
+- Walking.
+- Running.
+- Stationary.
+- Cycling, where reliably detected.
+- Other supported activity transitions.
+
+Use appropriate Android activity-recognition APIs.
+
+Estimate active minutes based on actual activity records and documented classification rules.
+
+Do not claim that activity-transition events independently provide perfectly measured active minutes.
+
+### C. GPS walking and running
+
+Introduce an interactive Walk/Run session.
+
+When the user starts a session:
+
+- Collect location updates with appropriate permissions.
+- Calculate outdoor distance.
+- Estimate pace.
+- Record session duration.
+- Support pause, resume and finish.
+- Display the route where appropriate.
+- Calculate elevation changes only when suitable sensor information is available.
+- Save completed sessions to the user's history.
+
+Do not continuously use GPS unnecessarily.
+
+Tracking must be user-controlled, battery-conscious and compliant with Android background-location restrictions.
+
+### D. Active calorie estimation
+
+Calculate estimated activity calories using available:
+
+- Step counts.
+- Distance.
+- Activity type.
+- Duration.
+- User height.
+- User weight.
+- Age and other relevant profile information.
+
+Clearly label this information as an estimate.
+
+Do not present estimated calorie expenditure as a direct sensor measurement.
+
+### E. Camera-based heart-rate measurement
+
+Introduce an optional camera-based resting pulse measurement using:
+
+- Rear camera.
+- Flashlight.
+- Fingertip photoplethysmography.
+- Appropriate signal-processing logic.
+
+Provide a guided 20–30 second measurement experience where supported.
+
+Requirements:
+
+- Guide the user to remain still.
+- Detect insufficient camera or fingertip contact.
+- Detect poor signal quality.
+- Reject unreliable readings.
+- Display the pulse measurement and timestamp.
+- Save successful results with their source.
+- Label the feature as a wellness measurement, not a medical-grade diagnostic.
+
+Do not promise universal accuracy across smartphones or users.
+
+Do not show a heart rate unless a valid measurement was successfully obtained.
+
+### F. Breathing rate
+
+Explore a guided breathing-measurement feature using supported sensors or microphone input.
+
+Clearly distinguish actual measured respiration from guided breathing exercises.
+
+Do not report respiratory measurements when the signal is insufficient.
+
+### G. Metrics that must not be fabricated
+
+Do not attempt to calculate medical measurements using ordinary smartphone sensors when suitable hardware is absent.
+
+Examples:
+
+- Blood glucose.
+- Blood pressure.
+- Blood oxygen.
+- Body temperature.
+
+Support manual entry, legitimate external devices, laboratory records and Health Connect imports where appropriate.
+
+---
+
+## 3.2 Health Connect integration
+
+Health Connect must remain part of the application.
+
+It should supplement native measurement rather than replace it.
+
+Implement correct reading and synchronization for available user-authorized records, including:
+
+- Steps.
+- Heart rate.
+- Sleep sessions.
+- Exercise sessions.
+- Other supported wellness measurements.
+
+Requirements:
+
+- Correct SDK integration.
+- Correct runtime permissions.
+- Compatible Android-version handling.
+- User-authorized record access.
+- Real data retrieval.
+- Database synchronization.
+- Record timestamps and source identification.
+- Duplicate prevention.
+- Empty-state handling.
+- Permission-revocation handling.
+- Refresh and synchronization controls.
+
+Do not build the new integration around obsolete Google Fit APIs.
+
+Use the appropriate current Android health-data architecture.
+
+### 3.3 Unified data-source management
+
+Every health value must have identifiable provenance.
+
+Distinguish between:
+
+- Native phone sensor.
+- Camera measurement.
+- Health Connect import.
+- Connected wearable.
+- User-entered measurement.
+- AI-generated estimate.
+- Calculated estimate.
+
+Prevent double counting when the same measurement is available through multiple sources.
+
+Define and test a consistent source-priority and deduplication strategy.
+
+The dashboard must never combine data in a way that creates misleading totals.
+
+---
+
+# PART 4 — FITNESS PAGE: MAKE IT A COMPLETE INTERACTIVE FITNESS EXPERIENCE
+
+The existing fitness page needs a major functional upgrade without changing the application's identity.
+
+I want the user to feel that they are participating in a guided fitness experience rather than simply browsing exercise cards.
+
+## 4.1 Expand the exercise library
+
+Include a substantial range of exercises:
+
+- Beginner workouts.
+- Intermediate workouts.
+- Advanced workouts.
+- Strength training.
+- Cardio.
+- Walking.
+- Running.
+- Flexibility.
+- Mobility.
+- Stretching.
+- Yoga.
+- Breathing exercises.
+- Relaxation.
+- Recovery workouts.
+- Desk exercises.
+- Low-impact workouts.
+- Senior-friendly exercises where appropriate.
+
+Each exercise must include:
+
+- Name.
+- Difficulty.
+- Targeted muscles.
+- Instructions.
+- Duration or repetitions.
+- Rest intervals.
+- Relevant safety guidance.
+- Demonstration or visual explanation where available.
+
+Do not populate the library with duplicate exercises under different names.
+
+## 4.2 Multiple yoga poses
+
+Add a dedicated yoga experience containing a wide variety of actual yoga poses.
+
+Organize poses into useful categories:
+
+- Beginner yoga.
+- Morning yoga.
+- Evening relaxation.
+- Flexibility.
+- Balance.
+- Strength.
+- Back and posture.
+- Stress relief.
+- Recovery.
+- Guided breathing.
+
+Each pose must include:
+
+- Correct pose name.
+- Visual demonstration.
+- Step-by-step instructions.
+- Correct posture guidance.
+- Duration.
+- Difficulty level.
+- Breathing instructions.
+- Beginner modifications.
+- Relevant precautions and contraindications.
+
+Provide guided yoga sessions that combine multiple poses into a sequence.
+
+Do not give misleading medical claims about the benefits of specific poses.
+
+## 4.3 Interactive workout sessions
+
+Implement:
+
+- Start.
+- Pause.
+- Resume.
+- Skip.
+- Restart.
+- Finish.
+- Countdown.
+- Exercise timer.
+- Rest timer.
+- Session progress.
+- Completed-exercise tracking.
+
+Provide visible instructions throughout the activity.
+
+Record actual completed sessions rather than marking workouts complete merely because a screen was opened.
+
+## 4.4 AI fitness and wellness companion
+
+This is an important new feature.
+
+Integrate the AI voice assistant into the fitness experience as an optional interactive coach.
+
+The coach should:
+
+- Welcome the user.
+- Explain the next exercise.
+- Guide exercise transitions.
+- Announce rest periods.
+- Provide encouragement.
+- Remind the user to maintain appropriate form.
+- Provide breathing guidance.
+- Explain yoga poses.
+- Respond to questions during a workout where supported.
+- Help the user finish a session.
+
+The experience should feel supportive and engaging rather than robotic or monotonous.
+
+### User-controlled voice interaction
+
+The user must choose whether the assistant speaks.
+
+Provide clear controls:
+
+- Voice guidance ON/OFF.
+- Mute/unmute.
+- Speaking frequency.
+- Voice selection where supported.
+- Language selection where supported.
+- Volume control.
+- Pause voice guidance.
+- Text-only guidance.
+
+When voice is disabled, the complete workout must still work through visual guidance and text.
+
+Do not force audio playback.
+
+Do not continuously generate unnecessary AI requests during workouts.
+
+Use predefined, reliable exercise guidance where appropriate and invoke AI when actual conversation or personalization is required.
+
+The coach must never pressure users to continue through pain, dizziness or other warning symptoms.
+
+## 4.5 Workout history
+
+Display actual:
+
+- Completed workouts.
+- Exercises completed.
+- Session durations.
+- Workout frequency.
+- Progress over time.
+
+Only show calorie expenditure as an estimate.
+
+---
+
+# PART 5 — SLEEP AND REST TRACKING AUTOMATION
+
+The current sleep feature unnecessarily depends on the user manually entering how many hours they slept.
+
+I want Nourish AI to automate this as much as technically possible.
+
+Investigate and implement a multi-source sleep-tracking system.
+
+### Priority 1: External sleep records
+
+Use Health Connect to retrieve actual sleep sessions from connected wearables and supported applications.
+
+### Priority 2: Smartphone-based estimation
+
+Where external sleep records are unavailable, investigate whether an appropriate phone-based rest-window estimation system can use:
+
+- Screen-lock and screen-unlock activity.
+- Device inactivity.
+- Available motion information.
+- User-defined sleep schedule.
+- Relevant background activity information.
+
+Implement only what can actually operate within Android's permission, background-execution and battery restrictions.
+
+### Data presentation
+
+Distinguish:
+
+- Measured sleep session.
+- Imported sleep session.
+- Estimated rest window.
+- Manually confirmed sleep information.
+
+Do not claim that a phone lying on a nightstand can reliably measure sleep stages or actual sleep duration.
+
+Do not invent REM, deep sleep or other sleep-stage measurements.
+
+### User experience
+
+- Automatically retrieve available sleep information.
+- Avoid requiring a manual sleep-duration entry every night when reliable data exists.
+- Provide an optional one-tap confirmation or fallback when information cannot be measured.
+- Display the source and limitations.
+- Track bedtime consistency.
+- Display available sleep-history trends.
+- Provide understandable sleep-hygiene suggestions.
+
+The feature must clearly communicate when only an estimate is available.
+
+---
+
+# PART 6 — NUTRI CHAT: FIX EXTREME RESPONSE DELAYS
+
+The current Nutri Chat takes approximately 10–20 minutes to answer questions.
+
+This must be investigated and corrected.
+
+Do not simply increase timeouts or hide the delay behind a loading animation.
+
+Inspect:
+
+- AI API integration.
+- Backend processing.
+- Model selection.
+- Provider latency.
+- Database queries.
+- Conversation-history retrieval.
+- Prompt length.
+- Duplicate API calls.
+- Network requests.
+- Queue handling.
+- Serverless cold starts.
+- Request retries.
+- Response parsing.
+- Rate limits.
+- Token generation and streaming.
+
+## Required improvements
+
+1. Optimize backend request processing.
+2. Reduce unnecessary prompt and context overhead.
+3. Retrieve only relevant conversation history.
+4. Prevent duplicate requests.
+5. Implement streaming responses where supported.
+6. Display tokens progressively rather than waiting for the complete answer.
+7. Handle slow provider responses.
+8. Add meaningful connection and error states.
+9. Implement sensible request timeouts.
+10. Preserve conversation context.
+11. Save conversations reliably.
+12. Associate conversations with the correct authenticated user.
+
+Establish baseline and post-implementation response-latency measurements.
+
+Aim for the first visible streamed response within a few seconds under normal network and provider conditions, where technically achievable.
+
+Track median and high-percentile response times instead of reporting only the fastest successful request.
+
+Do not sacrifice the correctness or safety of nutritional responses for speed.
+
+---
+
+# PART 7 — REPAIR VOICE CHAT COMPLETELY
+
+The voice-chat interface currently either fails to load or loads without actually speaking.
+
+Fix the full speech pipeline.
+
+**Microphone input → Speech recognition → Text processing → AI backend → AI response → Text-to-speech → Actual audio playback.**
+
+Inspect every stage.
+
+Required functionality:
+
+- Microphone permissions.
+- Speech recognition.
+- Voice input.
+- AI request.
+- Response processing.
+- Text-to-speech.
+- Audio playback.
+- Audio focus.
+- Stop and interrupt controls.
+- Conversation history.
+- Loading and error handling.
+- Microphone-denied handling.
+- Network-failure handling.
+
+Verify that Android's speech-recognition and text-to-speech services are actually initialized and available.
+
+Verify that audio output is routed correctly.
+
+Do not assume that generating a text response proves that voice chat works.
+
+### Voice chat experience
+
+Provide:
+
+- Start conversation.
+- Stop listening.
+- Interrupt assistant.
+- Replay response.
+- Mute.
+- Text transcript.
+- Voice selection where supported.
+- Language selection where supported.
+
+The user must be able to have a genuine two-way conversation.
+
+If audio playback fails, provide a readable response and a clear retry option.
+
+---
+
+# PART 8 — AI API KEY: COMPLETE SECURITY AND PERSISTENCE CORRECTION
+
+This is a critical backend issue.
+
+Currently, the Gemini API key appears to be saved, but the application continues displaying the Save Gemini Key form or reports that the backend cannot access the key.
+
+The entire implementation must be investigated.
+
+## 8.1 Secure storage
+
+- Do not store API keys in plaintext in ordinary user profile fields.
+- Do not expose them in frontend JavaScript or client-accessible responses.
+- Do not place them in application logs.
+- Do not use browser local storage as the secure source of truth.
+- Use an appropriate server-side encrypted secret-storage mechanism.
+- Protect access through authenticated user identity and backend authorization.
+- Use encryption and secure key-management practices supported by the existing infrastructure.
+
+If the architecture supports a secure managed secret vault or equivalent encrypted storage, use it appropriately.
+
+## 8.2 Saving and verification
+
+When the user saves a Gemini key:
+
+1. Validate the input format.
+2. Send it securely to the backend.
+3. Validate the credential through an appropriate provider request.
+4. Store the key securely.
+5. Verify that the backend can retrieve it for the correct user.
+6. Persist the configured state.
+7. Return a successful result only after persistence is verified.
+
+Do not say "Saved successfully" based solely on frontend input validation.
+
+## 8.3 Settings-only key management
+
+The Gemini API key must have exactly one management location: **Settings**.
+
+Implement these rules:
+
+- When no key is configured, show an appropriate connection state and direct the user to Settings.
+- Once a key has been successfully saved, do not show the Save Gemini Key form again elsewhere.
+- Do not request the key separately from Nutri Chat, Scan Your Plate or individual AI analysers.
+- All AI features must use the authenticated backend's central key-resolution mechanism.
+- Inside Settings, display whether the key is configured.
+- Show only a masked representation or connection status.
+- Allow the user to replace or remove the key only through Settings.
+- When a key is changed, ensure future AI requests use the new key.
+- When a key is removed, ensure the previous credential is no longer used.
+
+The backend must be the source of truth for the configured state.
+
+## 8.4 Test every AI feature
+
+Verify that the same securely configured credential is correctly available to:
+
+- Nutri Chat.
+- Voice Chat.
+- Scan Your Plate.
+- AI Health Analysers.
+- Other existing Gemini-powered functionality.
+
+Never claim that the API integration is repaired until actual provider requests succeed.
+
+---
+
+# PART 9 — SCAN YOUR PLATE: REAL AI IMAGE UNDERSTANDING
+
+The existing image scanner returns generic or repeated nutritional results for different food photographs.
+
+Rebuild the broken integration while preserving the existing feature and interface.
+
+Required workflow:
+
+1. Capture or upload a food image.
+2. Validate the image and file size.
+3. Upload securely.
+4. Authenticate the current user.
+5. Retrieve that user's configured AI key securely from the backend.
+6. Send the image to a genuinely vision-capable AI model.
+7. Analyse the visible contents.
+8. Identify food items.
+9. Estimate portions with uncertainty.
+10. Estimate available nutritional values.
+11. Return structured results.
+12. Allow the user to correct the detection.
+13. Save the confirmed meal to the correct user's history.
+
+Display:
+
+- Detected food items.
+- Portion estimates.
+- Calories.
+- Protein.
+- Carbohydrates.
+- Fats.
+- Relevant micronutrients where supportable.
+- Ingredients where identifiable.
+- Confidence and uncertainty.
+- Suggestions for improving the meal.
+
+Test the system with multiple substantially different food images.
+
+Unrelated images must not repeatedly produce identical generic nutritional results.
+
+If a food cannot be identified confidently, communicate that uncertainty.
+
+Image-based nutritional values must remain estimates, not exact laboratory measurements.
+
+---
+
+# PART 10 — ADD AT LEAST 100 MORE INDIAN BREAKFAST OPTIONS AND EXPAND FOOD EXPLORER
+
+This is an important product requirement.
+
+Nourish AI must serve Indian users properly rather than being dominated by a limited selection of generic Western breakfast items.
+
+I want a substantial, genuinely diverse Indian food database.
+
+## 10.1 Indian breakfast expansion
+
+Add at least 100 NEW and DISTINCT Indian breakfast dishes to the existing database.
+
+Do not delete existing dishes.
+
+Cover different Indian culinary regions:
+
+- North India.
+- South India.
+- East India.
+- West India.
+- Central India.
+- Northeast India.
+- Regional and community-specific cuisines.
+
+Include a balanced representation of:
+
+- Vegetarian dishes.
+- Non-vegetarian dishes.
+- Traditional breakfasts.
+- Millet-based breakfasts.
+- Rice-based breakfasts.
+- Lentil-based breakfasts.
+- Fermented foods.
+- Regional breads.
+- Healthy homemade options.
+- Popular local breakfast dishes.
+- Traditional seasonal preparations.
+
+Include dishes that users from different parts of India can recognize and search for.
+
+Examples of the kind of regional diversity expected include idli, dosa, pesarattu, appam, puttu, pongal, poha, dhokla, thepla, litti, chilla, paratha, pitha and a wide variety of other genuinely distinct regional foods.
+
+These are examples, not the complete required list.
+
+### Every entry must have:
+
+- Food name.
+- Regional origin.
+- Common alternative names where appropriate.
+- Description.
+- Ingredients.
+- Serving size.
+- Preparation method where available.
+- Estimated calories.
+- Protein.
+- Carbohydrates.
+- Fat.
+- Relevant micronutrients where available.
+- Vegetarian/non-vegetarian classification.
+- Dietary information.
+- Allergen information where known.
+
+Do not invent nutritional values.
+
+Use reliable Indian food-composition data, verified recipes and documented ingredient calculations.
+
+When values are calculated rather than directly sourced, label them as estimates.
+
+Avoid simply adding 100 duplicate entries or different spellings of the same dish.
+
+## 10.2 Expand other Indian cuisines
+
+Go beyond breakfast.
+
+Add a significantly broader range of authentic Indian foods covering:
+
+- Lunch.
+- Dinner.
+- Snacks.
+- Street foods.
+- Regional meals.
+- Festive foods.
+- Traditional foods.
+- Beverages.
+- Homemade dishes.
+- Different dietary preferences.
+
+## 10.3 Upgrade Food Explorer
+
+Apply the same regional diversity to Food Explorer.
+
+Implement useful search and discovery:
+
+- Search by food name.
+- Filter by region.
+- Filter by meal category.
+- Filter by dietary preference.
+- Filter by ingredients.
+- Filter by nutritional composition.
+- Explore regional cuisines.
+- View preparation information.
+- View nutritional details.
+- Save favourites.
+
+Show actual information rather than simply creating visually attractive food cards.
+
+Ensure that food entries are searchable, persist correctly and connect with the existing Meal Planner and Scan Your Plate features.
+
+---
+
+# PART 11 — DISORDER CARE AND REAL-WORLD HEALTHCARE
+
+Improve the existing healthcare page substantially.
+
+It currently feels monotonous and disconnected from real-world healthcare.
+
+Provide useful, trustworthy medical educational information.
+
+Include:
+
+- Common conditions.
+- Symptoms.
+- Possible causes.
+- Prevention.
+- General care guidance.
+- When to seek medical help.
+- Urgent warning signs.
+- Relevant verified medical references.
+
+### Hospital and healthcare discovery
+
+Introduce real-world healthcare-service discovery where supported.
+
+Display verified:
+
+- Hospital names.
+- Addresses.
+- Contact numbers.
+- Specialties.
+- Healthcare services.
+- Available opening hours.
+- Website links.
+- Directions.
+- Distance when a reliable location is available.
+
+Use trustworthy data sources, official provider information and legitimate APIs.
+
+Support location-based search with explicit permission and manual-location alternatives.
+
+Never invent medical facilities, doctors, contact information or real-time availability.
+
+Do not present educational information as a diagnosis.
+
+---
+
+# PART 12 — SHAKE THE PHONE FOR EMERGENCY ASSISTANCE
+
+Implement an optional phone-shake emergency assistance feature.
+
+The purpose is to allow users to quickly access emergency calling or trusted-contact assistance.
+
+### Shake detection
+
+- Use appropriate Android motion sensors.
+- Detect intentional shaking.
+- Allow sensitivity configuration.
+- Avoid activation from ordinary phone movement.
+- Include cooldown handling.
+- Check sensor availability.
+- Explain background-operation limitations.
+
+### Emergency interface
+
+When intentional shaking is detected:
+
+1. Display an emergency-assistance screen.
+2. Start a short cancellation countdown.
+3. Allow immediate cancellation.
+4. Display emergency call options.
+5. Display configured trusted contacts.
+6. Offer location sharing with permission.
+7. Clearly explain what will happen before the action.
+
+### Calling and contact handling
+
+- Use verified emergency contact information appropriate to the user's region.
+- For India, verify the correct applicable emergency contact details.
+- Use supported Android calling mechanisms.
+- Require explicit user confirmation before calling.
+- Allow trusted-contact configuration.
+- Prepare emergency messages where supported.
+- Never claim that an ambulance has been dispatched without a real authorized integration.
+
+Never silently share location or place emergency calls due to false detection.
+
+Provide a manual emergency-assistance entry point as well.
+
+Test cancellation, confirmation and device behaviour.
+
+---
+
+# PART 13 — IMMUTABLE DAILY HEALTH HISTORY
+
+This requirement is extremely important.
+
+The application must preserve historical health information.
+
+Users must not be able to change or delete previous days' recorded information through the application.
+
+## 13.1 Daily data storage
+
+Persist daily records for:
+
+- Steps.
+- Heart rate.
+- Activity.
+- Workouts.
+- Meals.
+- Nutritional information.
+- Hydration.
+- Sleep.
+- Rest.
+- Other existing health measurements.
+
+Associate records with:
+
+- Correct user ID.
+- Correct date.
+- Appropriate timezone.
+- Measurement timestamp.
+- Data source.
+- Measurement type.
+- Relevant confidence or estimate classification.
+
+## 13.2 Historical protection
+
+Once a day is finalized:
+
+- Its records become read-only.
+- Remove edit controls for previous days.
+- Remove delete controls for previous days.
+- Prevent frontend manipulation.
+- Enforce authorization and immutability in the backend.
+- Preserve historical records when the user logs out or changes devices.
+- Never silently replace earlier health measurements.
+
+Do not rely on frontend read-only controls alone.
+
+Implement the appropriate backend and database protections.
+
+Use an append-only audit trail where corrections or late-arriving external records must be handled.
+
+Preserve the original record and its history.
+
+Do not allow users to rewrite previous days' health statistics.
+
+## 13.3 Current-day entries
+
+Allow permitted interactions for the current day.
+
+Clearly distinguish current-day data from finalized historical information.
+
+Define and test the daily-finalization process, including timezone changes and device clock issues.
+
+A historical record displayed on any dashboard, report or chart must remain consistent with its stored source.
+
+---
+
+# PART 14 — ANDROID HOME-SCREEN WIDGETS
+
+Nourish AI must have genuinely useful Android home-screen widgets.
+
+Do not confuse ordinary in-app dashboard cards with actual Android home-screen widgets.
+
+Inspect the existing application architecture and implement suitable native Android widget functionality.
+
+Use the appropriate Android widget technology for the existing project, such as Jetpack Glance or AppWidget APIs where appropriate.
+
+Possible widgets:
+
+### 1. Daily Health Widget
+
+Display actual available:
+
+- Steps.
+- Daily goal progress.
+- Activity summary.
+- Last synchronization status.
+
+### 2. Wellness Widget
+
+Display supported:
+
+- Sleep summary.
+- Hydration progress.
+- Wellness reminders.
+
+### 3. Fitness Widget
+
+Display:
+
+- Today's planned workout.
+- Quick start action.
+- Workout progress.
+
+### 4. Nutrition Widget
+
+Display:
+
+- Daily meal-log summary.
+- Relevant nutrition progress.
+- Quick meal-logging action.
+
+### Requirements
+
+- Actual user data only.
+- Correct authenticated-user association.
+- Appropriate refresh and synchronization.
+- Widget tap opens the correct application screen.
+- Useful empty states.
+- Privacy controls for displaying personal information.
+- No fabricated numbers.
+- Battery-conscious update behaviour.
+
+Follow Android's widget refresh restrictions. Do not promise real-time updates where the operating system does not support them.
+
+Test that users can actually add the widgets to their device home screen.
+
+---
+
+# PART 15 — DAILY NOTIFICATIONS AND USER ENGAGEMENT
+
+Implement a real notification and reminder system.
+
+The purpose is to keep users connected with their wellness routines without becoming annoying.
+
+Possible notifications:
+
+- Morning wellness check-in.
+- Meal reminders.
+- Water reminders.
+- Exercise reminders.
+- Workout reminders.
+- Sleep routine reminders.
+- Progress summaries.
+- Incomplete meal-log reminders.
+- Personalized wellness prompts.
+
+### Requirements
+
+- Request Android notification permission where required.
+- Implement actual scheduling.
+- Use suitable background scheduling mechanisms.
+- Persist reminder preferences.
+- Handle timezone changes.
+- Avoid unnecessary battery consumption.
+- Support notification cancellation.
+- Add useful deep links into the application.
+- Verify notification delivery.
+
+### User controls
+
+Allow users to configure:
+
+- Which notifications they want.
+- Reminder schedules.
+- Preferred times.
+- Quiet hours.
+- Notification frequency.
+- Individual reminder types.
+- Complete notification opt-out.
+
+Provide sensible default reminders without overwhelming the user.
+
+Do not send reminders for events that have not occurred or health progress that does not exist.
+
+Every notification must be meaningful, relevant and dismissible.
+
+---
+
+# PART 16 — HEALTH DASHBOARD, ANALYSERS AND REPORTS
+
+Audit the entire existing dashboard and all AI analysis modules.
+
+### Dashboard
+
+- Display actual data.
+- Provide useful explanations.
+- Add relevant charts.
+- Show historical trends only when historical data exists.
+- Distinguish estimates from measurements.
+- Display missing-data states.
+- Avoid artificial health scores.
+- Make important information accessible.
+
+### AI analysers
+
+For every existing analyser, verify:
+
+1. Correct input.
+2. Correct authenticated user.
+3. Correct API-key retrieval.
+4. Correct backend request.
+5. Actual AI processing.
+6. Response parsing.
+7. Error handling.
+8. Result display.
+9. Persistence where required.
+
+### PDF reporting
+
+Implement actual downloadable PDF reports.
+
+Support date-range selection and report preview.
+
+Include relevant available information, charts and summaries.
+
+Verify:
+
+- PDF generation.
+- File contents.
+- File validity.
+- Download or save completion.
+- Correct user data.
+- Error handling.
+
+Never show a successful download message without verifying the file operation.
+
+---
+
+# PART 17 — COMPLETE REMOVAL OF FAKE DATA
+
+Audit the whole application for:
+
+- Fake heart rates.
+- Fake steps.
+- Invented sleep duration.
+- Fake sleep stages.
+- Artificial calories burned.
+- Random health scores.
+- Invented activity.
+- Fake progress percentages.
+- Artificial weekly trends.
+- Random meal data.
+- Fabricated nutrition values.
+- Fake hospital information.
+- Simulated AI analysis presented as real.
+
+Implement four explicit information states:
+
+**MEASURED:** Obtained from a valid sensor or measurement.
+
+**IMPORTED:** Retrieved from an external connected service.
+
+**ESTIMATED:** Calculated from available inputs using documented assumptions.
+
+**UNAVAILABLE:** No valid information exists.
+
+Every health dashboard and report must respect these distinctions.
+
+First-time users must see useful onboarding and empty states rather than fictional data.
+
+---
+
+# PART 18 — ADDITIONAL COMPLETE APPLICATION AUDIT
+
+Inspect all existing Nourish AI features, even if they are not specifically mentioned above.
+
+Check:
+
+### Nutrition
+- Meal Planner.
+- Food Explorer.
+- Healthy Kitchen.
+- Nutri Chat.
+- Scan Your Plate.
+- Nutritional database.
+- Cooking instructions.
+- Meal history.
+- Food favourites.
+
+### Health
+- Health Dashboard.
+- Health Connect.
+- Steps.
+- Heart rate.
+- Activity.
+- Calories.
+- Sleep.
+- Wellness.
+- Reports.
+- Insights.
+
+### Other
+- Medication information.
+- User profile.
+- Dietary preferences.
+- Allergies.
+- Authentication.
+- Notifications.
+- Widgets.
+- Emergency assistance.
+
+Discover and correct other incomplete implementations independently.
+
+Do not remove a feature merely because its current implementation is broken.
+
+---
+
+# PART 19 — IMPLEMENTATION AND RETRY PROTOCOL
+
+You must follow a controlled engineering process.
+
+## PHASE 0 — PROTECT THE PROJECT
+
+Before modifications:
+
+- Inspect repository status.
+- Create a backup or Git checkpoint.
+- Record the current application state.
+- Identify existing working functionality.
+- Identify affected dependencies.
+
+Do not overwrite the only working copy.
+
+## PHASE 1 — AUDIT
+
+Inspect the complete project.
+
+Create a technical issue list with root causes and dependencies.
+
+Do not start random file replacements.
+
+## PHASE 2 — ENGINEERING PLAN
+
+Prepare a dependency-aware implementation plan.
+
+Identify:
+
+- Files to modify.
+- Backend endpoints.
+- Database changes.
+- Migrations.
+- Android dependencies.
+- Permissions.
+- APIs.
+- Security requirements.
+- Testing requirements.
+- Potential regressions.
+
+Determine which foundations need fixing before dependent features can work.
+
+## PHASE 3 — FOUNDATION
+
+Fix shared infrastructure first:
+
+- Authentication.
+- Backend reliability.
+- Database operations.
+- User-specific storage.
+- API-key security.
+- Data provenance.
+- Error handling.
+- Logging.
+- Synchronization.
+- Historical-data protection.
+
+## PHASE 4 — FEATURE IMPLEMENTATION
+
+Implement the requested modules in manageable groups.
+
+After each group:
+
+1. Build the affected application modules.
+2. Run relevant tests.
+3. Verify backend operations.
+4. Verify database reads and writes.
+5. Check the actual user interface.
+6. Fix failures.
+7. Re-run the tests.
+8. Check existing functionality for regression.
+
+Do not move forward with known unresolved critical failures.
+
+## PHASE 5 — INTEGRATION
+
+Ensure that the modules work together.
+
+Examples:
+
+- Step tracking updates the health dashboard.
+- Workout completion updates workout history.
+- Meals saved from Scan Your Plate appear in Meal Planner history.
+- Indian food entries work in the existing nutrition calculation system.
+- Nutri Chat and voice chat share the correct conversation context.
+- The Settings API key powers all authorized AI modules.
+- Health Connect records appear in reports.
+- Sleep information appears in the wellness dashboard.
+- Widgets display actual stored data.
+- Notifications deep-link to the correct pages.
+
+Do not build isolated demonstrations of each feature.
+
+## PHASE 6 — RETRY AND FAILURE CORRECTION
+
+This is mandatory.
+
+Whenever a build, test, integration or functionality check fails:
+
+1. Capture the actual error.
+2. Identify the root cause.
+3. Inspect the relevant source files and logs.
+4. Correct the underlying problem.
+5. Rebuild the affected module.
+6. Repeat the failed test.
+7. Run related regression tests.
+8. Record the final result.
+
+For transient API and network failures, use bounded retries with appropriate exponential backoff and jitter.
+
+Do not retry permanent errors such as invalid credentials indefinitely.
+
+For implementation and testing failures, perform up to three focused correction cycles before classifying an unresolved issue as blocked.
+
+If a cycle reveals that the original diagnosis was wrong, revise the plan and investigate further rather than repeating the same unsuccessful fix.
+
+Never conceal a failed test or change its expected result simply to make it pass.
+
+Do not leave known failures unreported.
+
+Do not run destructive database operations or repeat sensitive actions without idempotency and appropriate safeguards.
+
+## PHASE 7 — FINAL VALIDATION
+
+Perform an end-to-end audit.
+
+Test the actual application wherever possible, especially features that depend on Android hardware, permissions, background execution or device-specific behaviour.
+
+---
+
+# PART 20 — STRICT ACCEPTANCE TESTS
+
+A feature is not complete just because its code exists.
+
+It must satisfy the relevant functional tests.
+
+| Feature | Required proof |
+|---|---|
+| Native step tracking | Actual sensor-derived steps are recorded and correctly aggregated |
+| Health Connect | Actual permitted records are retrieved |
+| Heart-rate camera check | Valid signal produces a measurement; poor signal is rejected |
+| GPS workouts | Distance and duration are recorded during a real session |
+| Activity tracking | Events are recorded without artificial activity totals |
+| Calorie estimation | Calculation uses actual available inputs and is labelled estimated |
+| Yoga | Multiple pose sequences can be completed interactively |
+| AI fitness coach | Spoken guidance works when enabled and stays silent when disabled |
+| Sleep automation | Imported or estimated sleep is distinguished correctly |
+| Nutri Chat | Actual response latency is measured and improved |
+| Voice Chat | Speech input, AI response and actual audio output all work |
+| Gemini API key | Key persists securely and is retrieved by the backend |
+| Settings-only key management | No duplicate key-entry forms exist elsewhere |
+| Scan Your Plate | Different images produce image-specific AI analysis |
+| Indian breakfast | At least 100 new distinct entries are searchable |
+| Food Explorer | Regional Indian cuisine can be explored and filtered |
+| Historical records | Previous-day records cannot be edited or deleted by users |
+| PDF reports | A real PDF is generated, saved and opened |
+| Healthcare | Hospital information is grounded in verified sources |
+| Emergency shake | Shake opens confirmation; cancellation and calling work correctly |
+| Widgets | Actual Android home-screen widgets can be added and display real data |
+| Notifications | Scheduled reminders are genuinely delivered and configurable |
+| Existing functionality | Previously working features continue to work |
+
+Also perform:
+
+- Authentication tests.
+- Database persistence tests.
+- User-isolation tests.
+- API failure tests.
+- Permission-denial tests.
+- Offline and reconnection tests.
+- Background-execution tests.
+- Regression tests.
+- Android device tests.
+- Build and type checks appropriate to the project.
+
+---
+
+# PART 21 — FINAL IMPLEMENTATION REPORT
+
+When the implementation is complete, produce a detailed and honest engineering report.
+
+Include:
+
+1. Original issues discovered.
+2. Root causes.
+3. Files and modules modified.
+4. Backend modifications.
+5. Database changes.
+6. APIs and SDKs used.
+7. Android permissions required.
+8. Features successfully implemented.
+9. Features successfully verified.
+10. Actual test results.
+11. Performance measurements before and after.
+12. Security improvements.
+13. Remaining limitations.
+14. Required external credentials or services.
+15. Work that genuinely remains incomplete.
+
+Use only these status labels:
+
+**VERIFIED WORKING** — Actual functional testing succeeded.
+
+**IMPLEMENTED, DEVICE TEST PENDING** — Implementation exists, but a real device test remains.
+
+**PARTIALLY WORKING** — Some requirements work, but others remain incomplete.
+
+**BLOCKED** — A genuine external dependency or technical limitation prevents completion.
+
+**NOT IMPLEMENTED** — Work remains.
+
+Do not mark a feature verified merely because the code compiles.
+
+Include concrete evidence where possible, such as test output, successful API response checks, database operation results and generated files.
+
+---
+
+# FINAL COMMAND — READ CAREFULLY
+
+I want you to treat Nourish AI as an existing product that must be completed properly.
+
+Do not behave like an AI that simply generates code based on individual instructions.
+
+Behave like an experienced engineering team that understands the product as a complete interconnected system.
+
+Think before modifying anything.
+
+Inspect before assuming.
+
+Plan before implementing.
+
+Fix root causes rather than symptoms.
+
+Preserve working functionality.
+
+Make the actual backend work.
+
+Make AI integrations work.
+
+Make Android hardware integrations work.
+
+Make historical data reliable.
+
+Make voice interaction genuinely functional.
+
+Make Indian food and nutrition information comprehensive.
+
+Make the fitness experience enjoyable and interactive.
+
+Make widgets and notifications real.
+
+Test every important user journey.
+
+Retry failed implementations systematically.
+
+Continue correcting issues until all feasible acceptance tests pass.
+
+Do not stop after producing an audit.
+
+Do not stop after writing an implementation plan.
+
+Do not stop after building the frontend.
+
+Do not claim completion without verification.
+
+If a requirement cannot be completed, explain precisely why and what remains necessary.
+
+**THE NON-NEGOTIABLE END GOAL:**
+
+Nourish AI must become a genuinely working, intelligent, secure, interactive and dependable nutrition, health, fitness and wellness application.
+
+Preserve the application I already have.
+
+Do not destroy what works.
+
+Fix what does not work.
+
+Complete what is missing.
+
+Make every promised feature actually perform its intended function.
+
+**BUILD THE REAL PRODUCT. TEST THE REAL PRODUCT. VERIFY THE REAL PRODUCT.**

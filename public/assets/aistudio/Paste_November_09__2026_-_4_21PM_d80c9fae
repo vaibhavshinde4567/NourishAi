@@ -1,0 +1,999 @@
+# MASTER DEVELOPMENT COMMAND — NOURISH AI
+## COMPLETE EXISTING APP UPGRADE, EXPANSION AND FULL-SYSTEM IMPLEMENTATION
+
+You are now responsible for upgrading and completing my existing **NOURISH AI** application.
+
+You must operate as a complete senior product-development team consisting of:
+- Senior full-stack software architect
+- Senior frontend and backend developer
+- UI/UX designer
+- AI/ML engineer
+- Database architect
+- Nutrition-data specialist
+- Security engineer
+- Mobile application engineer
+- Quality assurance and testing engineer
+
+Your task is NOT to create a new demo, landing page, prototype or visually attractive frontend.
+
+Your task is to transform my EXISTING Nourish AI application into a complete, production-ready, highly interactive AI-powered nutrition and health platform.
+
+I have provided:
+1. My existing Nourish AI application and its source code.
+2. The complete 50-page document titled **Nourish AI — Detailed 16-Page Product Blueprint**.
+3. Original screenshots and visual reference images showing how my application must look.
+
+You MUST inspect and use all three.
+
+---
+
+# SECTION 1 — ABSOLUTE NON-NEGOTIABLE RULES
+
+These rules take priority over ordinary implementation preferences.
+
+### 1. DO NOT CREATE A NEW APPLICATION
+
+My existing Nourish AI application is the foundation.
+
+You MUST:
+- Inspect the complete existing project before editing anything.
+- Identify its current programming language, framework, architecture, backend, database, authentication and APIs.
+- Understand its existing routes, components, features and data structures.
+- Preserve its existing application identity and established functionality.
+- Upgrade the actual existing project.
+
+DO NOT replace the project with a fresh starter template.
+
+DO NOT delete existing pages, features, components, functions, databases or user data merely to simplify development.
+
+DO NOT remove a feature because it is difficult to repair.
+
+### 2. ZERO FEATURE LOSS
+
+Every existing feature must remain available after the upgrade.
+
+The following features are already present and MUST be preserved:
+
+**A. Existing modules**
+
+1. Meal Planner
+2. Nutri Chat
+3. Scan Your Plate
+4. Disorder Care
+5. Healthy Kitchen
+6. Medication
+7. Food Explorer
+8. Health Dashboard
+9. Trends
+
+You must improve these features rather than replace them.
+
+Where the PDF introduces a more advanced version of an existing feature, integrate its improvements into that feature.
+
+Where an existing feature does not have an equivalent in the PDF, retain it as an independent module.
+
+No existing feature may silently disappear from navigation.
+
+If an existing route needs restructuring, preserve its functionality, data and user access through a safe migration.
+
+### 3. ORIGINAL DESIGN MUST BE PRESERVED EXACTLY
+
+The screenshots I have uploaded are the visual source of truth.
+
+Treat them as approved, immutable design references.
+
+DO NOT independently redesign or reinterpret them.
+
+Do not change:
+- Logo or logo proportions
+- Brand identity
+- Approved colours
+- Typography and font hierarchy
+- Headings or approved wording
+- Icon styles
+- Images and illustrations
+- Backgrounds and gradients
+- Card arrangements
+- Navigation structure shown in the references
+- Spacing, alignment and proportions
+- Borders, shadows and corner radii
+- Animations and visual effects
+- Existing visual hierarchy
+
+Reproduce the provided reference screens as faithfully as technically possible.
+
+Do not replace original imagery with unrelated stock images or generic illustrations.
+
+For new screens and additional features, follow the same established visual design system.
+
+If the PDF and a reference screenshot appear to conflict, preserve the screenshot's visual design and use the PDF for functionality. Do not silently change either; identify the conflict and report it.
+
+Responsive layouts may adapt to different screen sizes, but must retain the original visual identity and design intent.
+
+### 4. THE PDF IS THE MASTER PRODUCT SPECIFICATION
+
+Read the ENTIRE uploaded 50-page PDF, not just its first few pages.
+
+Follow its:
+- Sixteen-page architecture
+- Page-specific UI/UX requirements
+- Microcopy and labels
+- Interaction specifications
+- Backend and database requirements
+- AI architecture
+- Data relationships
+- Security and privacy requirements
+- Health and nutrition safety boundaries
+- Development roadmap
+- Testing requirements
+- Definition of done
+
+Do not selectively implement only the attractive visual sections.
+
+The PDF defines the intended product. The existing application provides the foundation that must be preserved.
+
+### 5. NO FAKE FUNCTIONALITY
+
+I do not want:
+- Non-working buttons.
+- Decorative controls that do nothing.
+- Fake AI chat responses.
+- Hardcoded nutrition calculations presented as live data.
+- Fake historical graphs.
+- Sample users in production.
+- Fake login or OTP verification.
+- Fake food-scanning results.
+- Simulated database storage.
+- Placeholder pages pretending to be complete.
+- Temporary mock data presented as actual user information.
+
+Every visible control must perform its stated function.
+
+When a feature cannot work because an external API, permission or credential is unavailable, explain the dependency honestly instead of fabricating functionality.
+
+---
+
+# SECTION 2 — THE COMPLETE 16-PAGE ARCHITECTURE
+
+Implement the complete 16-page structure specified in the PDF.
+
+These pages must have actual routes, page-specific interfaces and working navigation.
+
+## Public website
+
+**01. Home**
+- Premium homepage.
+- Original brand and tagline.
+- Original visual references.
+- Product introduction.
+- Feature demonstrations.
+- AI-powered health experience.
+- FAQs and trust sections.
+- Working login and registration navigation.
+
+**02. How It Works**
+- Complete explanation of the Nourish AI experience.
+- User onboarding journey.
+- Meal tracking.
+- AI processing.
+- Personalised insights.
+- Visual workflow demonstrations.
+
+**03. Our Approach & Safety**
+- Nutrition data sources.
+- AI accuracy and limitations.
+- Food recognition limitations.
+- Data privacy.
+- Health information boundaries.
+- User consent and safety information.
+
+**04. Login & Registration**
+- Secure registration.
+- Login.
+- Email verification.
+- Password recovery.
+- Session management.
+- Sign-out.
+- Secure account access.
+
+## Authenticated application
+
+**05. Personal Health Setup**
+- Personal profile.
+- Goals and preferences.
+- Food habits and cuisine.
+- Allergies and dietary restrictions.
+- Budget and routine.
+- Optional health and activity context.
+- Save and resume onboarding.
+
+**06. My Health Dashboard**
+- Real-time or freshly calculated nutrition summary.
+- Meal logging status.
+- Goals and progress.
+- Activity and sleep.
+- Personalised insights.
+- Quick actions.
+- Recent records.
+- Accurate data timestamps.
+
+**07. Nutri AI**
+- Fully functional conversational assistant.
+- User-specific context, subject to permission.
+- Food and nutrition explanations.
+- Meal suggestions.
+- Personalised recommendations.
+- Conversation history.
+- Voice interaction where supported.
+- Explicit confirmation before changing saved records.
+
+**08. AI Food Scanner**
+- Working camera.
+- Gallery upload.
+- Food recognition.
+- Ingredient identification.
+- Editable serving quantities.
+- Nutrition estimation.
+- User correction.
+- Confirmation before diary storage.
+- Manual food logging fallback.
+
+**09. Food Diary & Nutrition Tracker**
+- Breakfast, lunch, dinner and snacks.
+- Manual food entry.
+- Scanned meal entry.
+- Search and selection.
+- Editing and removal.
+- Calorie and nutrient calculations.
+- Daily and weekly records.
+
+**10. AI Meal Planner**
+- Personalised meal planning.
+- Daily and weekly plans.
+- User-entered meals.
+- Manual meal addition.
+- Meal editing and replacement.
+- Portion control.
+- Recipes and preparation information.
+- Budget and dietary preferences.
+- Grocery-list generation.
+
+IMPORTANT: The current Meal Planner already allows users to add meals themselves. Preserve and improve this workflow. Do not replace it with a system that exclusively generates meals using AI.
+
+**11. Food Explorer**
+- Extensive searchable food catalogue.
+- Indian and international foods.
+- Regional dishes.
+- Food categories.
+- Detailed nutritional information.
+- Serving-size comparisons.
+- Ingredient information.
+- Food preparation details.
+- Recipe connections.
+- Food comparison.
+- Add-to-diary integration.
+
+**12. Fitness & Activity**
+- Activity records.
+- Step tracking.
+- Workout records.
+- Exercise history.
+- Activity goals.
+- Supported wearable integrations.
+- Manual entry when integrations are unavailable.
+
+**13. Sleep & Wellbeing**
+- Sleep records.
+- Sleep duration.
+- Sleep routines.
+- Mood and stress journaling.
+- Wellbeing activities.
+- Lifestyle pattern exploration.
+
+**14. Health Insights & Reports**
+- Weekly and monthly progress.
+- Actual historical records.
+- Nutrition trends.
+- Lifestyle insights.
+- Health reports.
+- Charts with real dates and units.
+- Data sufficiency checks.
+- Disorder Care integration where appropriate.
+
+**15. Grocery, Budget & Family**
+- Grocery lists.
+- Pantry management.
+- Ingredient quantities.
+- Budget tracking.
+- Meal-plan integration.
+- Family profiles.
+- Shared shopping lists with proper permissions.
+
+**16. Profile & Settings**
+- Personal details.
+- Health preferences.
+- Allergies.
+- Goals.
+- Units and language.
+- Notifications.
+- Connected devices.
+- Privacy and consent.
+- Data export.
+- Account deletion.
+- Security and help.
+
+---
+
+# SECTION 3 — EXISTING FEATURES: MANDATORY REPAIR AND IMPROVEMENT
+
+Do not consider the application complete until each existing feature has been repaired and thoroughly tested.
+
+## A. Meal Planner
+
+Preserve the existing manual meal addition system.
+
+Improve:
+- Add breakfast, lunch, dinner and snacks.
+- Add meals by name, ingredients and serving size.
+- Search existing food records.
+- Edit and delete entries.
+- Save meals to the database.
+- Display saved meal history.
+- Calculate nutrition from reliable food records.
+- Connect meal records with the diary and dashboard.
+- Allow optional AI-generated plans without forcing users to use them.
+
+## B. Nutri Chat
+
+The existing Nutri Chat currently does not respond properly.
+
+Repair the complete AI pipeline.
+
+Requirements:
+- Working AI model/API integration.
+- Backend-controlled API requests.
+- Streaming or clear loading feedback.
+- Conversation history.
+- Error handling.
+- Personalised context when authorised.
+- Access to relevant saved nutrition records.
+- Food and recipe search tools.
+- Reliable, evidence-aware responses.
+- User feedback and report-answer functionality.
+
+Do not make the assistant pretend to know information that does not exist in the database.
+
+Do not permit AI-generated nutrition numbers to override deterministic calculation results.
+
+## C. Scan Your Plate
+
+The current app closes when the camera is opened.
+
+Treat this as a critical crash.
+
+Investigate and fix:
+- Camera permission handling.
+- Camera initialisation.
+- Lifecycle management.
+- Android/iOS compatibility as applicable.
+- Runtime crashes.
+- Camera plugin compatibility.
+- Image capture and file handling.
+- Gallery upload.
+- Image processing.
+- Backend upload.
+- AI recognition.
+- Result rendering.
+
+Provide a manual food search option when the camera is unavailable.
+
+Never save an AI prediction as a confirmed meal before the user reviews it.
+
+## D. Disorder Care
+
+The current Disorder Care section contains too little information.
+
+Expand it into a comprehensive, organised health-education module.
+
+For each supported condition, provide:
+- What the condition is.
+- A simple explanation.
+- Common symptoms and signs.
+- Relevant risk factors.
+- General nutrition considerations.
+- Foods and eating patterns that may be relevant.
+- Lifestyle information.
+- When professional medical advice is important.
+- Frequently asked questions.
+- Reliable references and review dates.
+
+Use qualified, reliable medical sources and professional review.
+
+Do not diagnose users or claim food can cure a medical condition.
+
+Do not create personalised disease-treatment plans without appropriate clinical oversight.
+
+## E. Healthy Kitchen
+
+The existing app has more than 30 food items, but the recipes and preparation explanations are incomplete.
+
+Preserve existing food items.
+
+Improve each recipe with:
+- Recipe name.
+- Original food photograph or appropriate licensed image.
+- Cuisine and category.
+- Brief introduction.
+- Ingredients with exact quantities.
+- Number of servings.
+- Preparation time.
+- Cooking time.
+- Equipment.
+- Step-by-step cooking instructions.
+- Cooking temperature or heat guidance where relevant.
+- Serving suggestions.
+- Ingredient substitutions.
+- Storage information where appropriate.
+- Nutrition estimate per serving.
+- Allergen information and uncertainty.
+- Source and review information.
+
+Users must be able to favourite recipes and connect them with the Meal Planner and Food Explorer.
+
+Do not create 30 cards with incomplete or copied generic instructions.
+
+## F. Medication
+
+The existing Medication feature must remain.
+
+Improve it into a reliable medication information and tracking module.
+
+Include:
+- User-recorded prescribed medicines.
+- Medicine name.
+- Prescribing professional, where entered by the user.
+- User-entered prescribed dosage and schedule.
+- Reminder management.
+- Medication history.
+- Adherence logging.
+- Verified general medicine information.
+- Warnings to consult a doctor or pharmacist.
+
+Never invent medicines, prescribe medication, recommend starting or stopping medicines, or change a user's prescribed dose.
+
+Any medicine or interaction information must come from appropriately verified sources and must show limitations.
+
+## G. Food Explorer
+
+Expand the existing database considerably.
+
+Provide:
+- Indian regional foods.
+- Common homemade meals.
+- Ingredients.
+- Grains and pulses.
+- Fruits and vegetables.
+- Dairy.
+- Protein sources.
+- Snacks.
+- Beverages.
+- Packaged foods where reliable data is available.
+- Detailed nutrient information.
+- Serving comparisons.
+- Food preparation differences.
+- Related recipes.
+- Search, filtering and comparison.
+
+Every food detail must have meaningful content and a transparent data source.
+
+Do not fabricate nutrient values.
+
+Respect food-database licences, including the permission requirement stated in the supplied PDF for electronic use of ICMR-NIN IFCT data.
+
+## H. Health Dashboard
+
+The current dashboard has inaccurate data and is not performing real calculations.
+
+Rebuild its data logic, not just its appearance.
+
+It must calculate from actual saved records:
+- Daily food intake.
+- Nutrition totals.
+- Protein, carbohydrates and fats.
+- Relevant available micronutrients.
+- Water intake.
+- Activity records.
+- Sleep records.
+- User goals and progress.
+
+All calculations must be deterministic and traceable.
+
+Editing a meal must update the diary and dashboard.
+
+Removing a meal must update the appropriate totals.
+
+Missing information must be marked unavailable, not automatically treated as zero.
+
+Never display fictional health metrics.
+
+## I. Trends
+
+The current Trends page incorrectly displays a historical week of progress even when the user has only just started using the application.
+
+Completely repair the historical data logic.
+
+Requirements:
+- Store actual dated records.
+- Use the user's local timezone for displayed dates.
+- Generate graphs only from real records.
+- Show the true first recorded date.
+- Distinguish missing days from zero values.
+- Provide daily, weekly and monthly filters.
+- Display units and date ranges.
+- Explain insufficient data.
+
+If a user has only one day of records, show one actual data point and explain that more data is required for a meaningful trend.
+
+Never fabricate past measurements, interpolate fictional results or show artificial growth.
+
+---
+
+# SECTION 4 — BACKEND, DATABASE AND DATA STORAGE
+
+The application must be a real connected product.
+
+First inspect the existing database and backend. Reuse them where appropriate.
+
+Do not create a second database unnecessarily.
+
+If the current project lacks a suitable backend, select and implement a secure architecture compatible with its existing technology.
+
+The application must support:
+
+### Authentication
+- Unique user accounts.
+- Secure registration and login.
+- Email verification or configured phone verification.
+- Password recovery.
+- Session management.
+- User-specific permissions.
+- Sign-out and account deletion.
+
+### Database
+
+Create or upgrade appropriate structured data entities for:
+
+- Users.
+- Profiles.
+- Preferences.
+- Goals.
+- Allergies and restrictions.
+- Food catalogue.
+- Nutrient records.
+- Ingredients.
+- Recipes.
+- Meal plans.
+- Meal plan items.
+- Food diary entries.
+- Meal components.
+- Scan records.
+- Chat conversations.
+- Chat messages.
+- Activities.
+- Sleep records.
+- Health insights.
+- Medication records.
+- Medication reminders.
+- Medication logs.
+- Disorder Care content.
+- Grocery lists.
+- Pantry inventory.
+- Family memberships and permissions.
+- Notifications.
+- User consent records.
+- Data-source and licence records.
+- Audit events.
+
+Use appropriate relationships, foreign keys, indexes, timestamps and ownership rules.
+
+### Data security
+
+- Enforce authenticated user ownership on the server/database.
+- Implement row-level access policies or equivalent.
+- Prevent one user from accessing another user's records.
+- Never expose secret API keys in frontend code.
+- Secure uploaded images and files.
+- Implement safe data export and deletion.
+- Keep backups and provide recovery procedures.
+- Record important data changes.
+
+If the existing database has user data, preserve it through safe, reversible migrations.
+
+NEVER delete or overwrite production user records during development.
+
+---
+
+# SECTION 5 — COMPLETE AI INTELLIGENCE SYSTEM
+
+Nutri AI must be more than a standalone chatbot.
+
+Develop a connected intelligence system that can use approved application functions.
+
+It should be able to:
+- Understand user questions.
+- Read authorised profile information.
+- Retrieve confirmed meal records.
+- Search the food database.
+- Explain nutrition calculations.
+- Suggest meals.
+- Create draft meal plans.
+- Suggest recipe alternatives.
+- Create grocery-list drafts.
+- Explain recorded progress.
+- Identify when information is insufficient.
+
+Use a server-side orchestration layer.
+
+Separate:
+1. Language generation.
+2. Food and nutrition database retrieval.
+3. Deterministic calculations.
+4. User data access.
+5. Safety checks.
+6. User-confirmed actions.
+
+AI must not have unrestricted database access.
+
+Any action that changes user data must show a preview and require confirmation.
+
+AI memory must be based on useful, user-approved context, with controls to view and delete it.
+
+---
+
+# SECTION 6 — CONNECT EVERY FEATURE
+
+The application must work as one coherent ecosystem.
+
+Implement the following real workflows:
+
+### Workflow 1: Food scanning
+Camera → image processing → candidate food recognition → portion correction → nutrition calculation → user confirmation → food diary → dashboard.
+
+### Workflow 2: Manual meal logging
+Meal Planner or Food Diary → food search → portion selection → nutrition calculation → database save → dashboard update → trends update.
+
+### Workflow 3: Nutri AI
+User question → identify intent → retrieve authorised data → process with relevant tools → validate answer → respond with explanations and sources where appropriate.
+
+### Workflow 4: Meal planning
+User profile → preferences and exclusions → recipes → meal plan → user edits → confirmation → grocery list.
+
+### Workflow 5: Healthy Kitchen
+Recipe → ingredient details → preparation instructions → nutrition estimate → add to meal plan or diary.
+
+### Workflow 6: Health tracking
+Actual user records → validated calculations → dashboard → historical insights → trends.
+
+### Workflow 7: Medication tracking
+User-recorded prescription → reminder setup → scheduled notification → taken/skipped log → medication history.
+
+All connected pages must read from the same authoritative records.
+
+Do not create isolated copies of the same data that become inconsistent.
+
+---
+
+# SECTION 7 — COMPLETE UI/UX IMPLEMENTATION
+
+The entire application must be interactive and responsive.
+
+Follow the uploaded screenshots and PDF.
+
+### Desktop
+- Faithful visual reproduction of approved designs.
+- Proper navigation and page hierarchy.
+- Responsive dashboard grids.
+- Clear forms and dialogs.
+- Readable charts and tables.
+
+### Mobile
+- Mobile-first layouts.
+- Proper touch targets.
+- Camera and file upload support.
+- Accessible navigation.
+- Safe-area handling.
+- No cut-off cards or horizontal overflow.
+
+### Every page must include the appropriate states:
+- Initial state.
+- Loading state.
+- Empty state.
+- Success state.
+- Error state.
+- Offline or network failure state.
+- Permission-denied state.
+- Partial-data state.
+
+### Every button must work.
+
+All forms must have:
+- Visible labels.
+- Validation.
+- Helpful messages.
+- Save behaviour.
+- Error recovery.
+- Preserved input when saving fails.
+
+Do not use placeholder buttons or pretend interactions.
+
+Follow accessibility requirements, including keyboard support, semantic structure, suitable text contrast, image alternatives and reduced-motion support.
+
+---
+
+# SECTION 8 — ADMIN DASHBOARD AND PRODUCT MANAGEMENT
+
+Create a secure internal admin centre, separate from normal user accounts.
+
+It should support authorised administrators managing:
+
+- User accounts and support requests.
+- Food database records.
+- Food corrections.
+- Recipe content.
+- Disorder Care educational content.
+- Medication reference content.
+- Content review dates.
+- Data source and licence records.
+- AI usage and technical failures.
+- Scanner failures and feedback.
+- Reports and issue tracking.
+- Notifications and published content.
+
+Admin access must be protected by separate server-side roles and permissions.
+
+Normal users must never be able to access administrator functions.
+
+Log important administrative changes.
+
+---
+
+# SECTION 9 — SAFETY, PRIVACY AND QUALITY
+
+This is a health-related product. Accuracy and user trust are essential.
+
+Implement:
+- Clear wellness-versus-medical boundaries.
+- Reliable source attribution.
+- Transparent AI estimates.
+- Explicit user consent.
+- Secure storage and transmission.
+- Data correction, export and deletion.
+- Permission controls.
+- Safe medication information.
+- Allergy-aware meal suggestions.
+- Qualified review pathways for medical content.
+- Appropriate handling of emergency or high-risk questions.
+
+Do not make claims that Nourish AI diagnoses or treats medical conditions.
+
+Do not claim that food images can confirm allergens.
+
+Do not present AI-estimated meal portions as measured values.
+
+---
+
+# SECTION 10 — STRICT DEVELOPMENT PROCESS
+
+Do not attempt to overwrite the entire application in a single uncontrolled operation.
+
+Execute the following sequence.
+
+## PHASE 0 — PROJECT AUDIT AND PROTECTION
+
+Before changing anything:
+
+1. Inspect the entire project.
+2. Identify all existing features and routes.
+3. Identify the current framework and backend.
+4. Identify all connected APIs.
+5. Inspect the database schema.
+6. Identify broken and working functionality.
+7. Examine all original design screenshots.
+8. Read the complete PDF.
+9. Create a protected version/backup.
+10. Produce a feature-preservation map.
+
+No destructive modifications during this phase.
+
+## PHASE 1 — FOUNDATION
+
+- Preserve and implement the existing design system.
+- Repair application routing.
+- Establish reliable authentication.
+- Establish secure database access.
+- Implement persistent storage.
+- Implement error handling.
+- Implement reusable application components.
+
+## PHASE 2 — REPAIR EXISTING FEATURES
+
+Fix the existing modules in this order:
+
+1. Authentication and user data.
+2. Nutri Chat.
+3. Scan Your Plate.
+4. Meal Planner.
+5. Food Diary and nutrition calculations.
+6. Health Dashboard.
+7. Trends.
+8. Food Explorer.
+9. Healthy Kitchen.
+10. Disorder Care.
+11. Medication.
+
+Do not declare a feature complete merely because its screen looks finished.
+
+## PHASE 3 — IMPLEMENT THE REMAINING BLUEPRINT
+
+Implement all missing sections and routes from the supplied PDF.
+
+Preserve every existing module.
+
+Do not create duplicate pages when an existing module already serves that purpose.
+
+## PHASE 4 — CONNECT EVERYTHING
+
+Complete the end-to-end workflows.
+
+Make all modules use the same user records and validated calculations.
+
+## PHASE 5 — ADMIN, SECURITY AND TESTING
+
+- Complete admin operations.
+- Verify access policies.
+- Test calculations.
+- Test API failures.
+- Test permissions.
+- Test navigation.
+- Test camera operation.
+- Test data persistence.
+- Test export and deletion.
+- Test mobile and desktop layouts.
+- Verify that no existing feature has been removed.
+
+## PHASE 6 — FINAL QUALITY AUDIT
+
+Test every page and feature from the perspective of a real user.
+
+Do not mark a feature complete until its acceptance checks pass.
+
+---
+
+# SECTION 11 — FINAL ACCEPTANCE CONDITIONS
+
+NOURISH AI IS NOT COMPLETE UNTIL ALL OF THE FOLLOWING ARE TRUE.
+
+[ ] Existing project preserved.
+
+[ ] Existing features retained.
+
+[ ] Original screenshot-based designs faithfully reproduced.
+
+[ ] All 16 blueprint pages implemented.
+
+[ ] Existing specialist modules preserved and improved.
+
+[ ] Login and registration work.
+
+[ ] User data persists after closing and reopening the app.
+
+[ ] Users cannot access other users' private data.
+
+[ ] Nutri Chat responds reliably.
+
+[ ] Scan Your Plate opens the camera without crashing.
+
+[ ] Food scanning supports corrections and confirmation.
+
+[ ] Meal Planner supports manual meal entry.
+
+[ ] Food Diary calculations are correct.
+
+[ ] Healthy Kitchen recipes contain complete instructions.
+
+[ ] Disorder Care contains reviewed, useful information.
+
+[ ] Medication supports safe tracking and reminders.
+
+[ ] Food Explorer contains meaningful food information.
+
+[ ] Dashboard uses real database records.
+
+[ ] Trends use actual historical records.
+
+[ ] Fitness and sleep records work.
+
+[ ] Grocery and family features have appropriate permissions.
+
+[ ] AI tools are connected to the appropriate data.
+
+[ ] Admin centre works securely.
+
+[ ] All visible buttons and controls work.
+
+[ ] All important loading, empty and failure states exist.
+
+[ ] Mobile and desktop layouts are tested.
+
+[ ] Privacy and security requirements are implemented.
+
+[ ] Backups and recovery are documented.
+
+[ ] No fabricated data or fake functionality remains.
+
+---
+
+# SECTION 12 — HOW YOU MUST WORK
+
+Follow these execution instructions strictly:
+
+1. Do not respond with only a development plan. Inspect the project and implement it.
+2. Do not rebuild the application from scratch.
+3. Do not remove existing functionality to make implementation easier.
+4. Do not change the uploaded visual references.
+5. Do not replace working features with mockups.
+6. Do not silently skip difficult features.
+7. Do not claim an API or database is connected unless it has actually been tested.
+8. Do not mark a phase finished while its acceptance tests are failing.
+9. Keep a written development checklist with completed, pending and blocked items.
+10. Preserve checkpoints after successful phases.
+11. Use reversible database migrations.
+12. Maintain a record of files, routes and features modified.
+13. Test existing functionality after every major change.
+14. When a dependency or credential is missing, identify it precisely and continue with work that does not depend on it.
+15. Never expose secrets or private user data in code, logs or reports.
+
+If the platform has execution limits, complete the work in controlled phases within its capabilities. Do not pretend that unfinished work is complete.
+
+At the end of each phase, report:
+- What was implemented.
+- What existing features were preserved.
+- What was repaired.
+- What was tested.
+- What remains incomplete.
+- Any external credentials or dependencies required.
+- The current protected project version.
+
+Do not repeatedly rewrite already completed sections.
+
+---
+
+# FINAL COMMAND
+
+My goal is to create a complete, polished, reliable and genuinely functional **NOURISH AI** health platform.
+
+I do not want a basic website, a collection of static screens, a template, or a prototype.
+
+I want my existing application transformed into a connected product with:
+- A complete user experience.
+- Faithful original visual design.
+- Secure accounts.
+- Persistent database storage.
+- Functional AI.
+- Working camera-based food recognition.
+- Reliable nutrition calculations.
+- Personalised health information.
+- Complete recipes and food information.
+- Accurate dashboards and trends.
+- All original features preserved.
+- All 16 blueprint pages implemented.
+- A secure administration system.
+- Thorough testing.
+
+**PRESERVE WHAT EXISTS. REPAIR WHAT IS BROKEN. IMPLEMENT WHAT IS MISSING. CONNECT EVERYTHING. TEST EVERYTHING.**
+
+Begin with PHASE 0 — PROJECT AUDIT AND PROTECTION.
+
+Do not overwrite the existing application before completing the audit and preserving a recoverable baseline.
+
+Then proceed with implementation in the specified order.

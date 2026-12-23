@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Nourish AI</string>
+    <string name="widget_daily_health_label">Nourish Health &amp; Steps</string>
+    <string name="widget_daily_health_desc">Daily step goal progress, active minutes, and last Health Connect sync status.</string>
+    <string name="widget_wellness_label">Nourish Sleep &amp; Hydration</string>
+    <string name="widget_wellness_desc">Overnight sleep summary with provenance and daily hydration progress.</string>
+    <string name="widget_fitness_label">Nourish Fitness Quick Start</string>
+    <string name="widget_fitness_desc">Planned workout and quick launch into guided fitness and yoga.</string>
+    <string name="widget_nutrition_label">Nourish Daily Nutrition</string>
+    <string name="widget_nutrition_desc">Calories logged, meal count, and 1-tap meal diary shortcut.</string>
+    <string name="voice_coach_card_title">Meet Your AI Voice Coach</string>
+    <string name="voice_coach_card_subtitle">Your personal nutrition and wellness companion, ready to talk.</string>
+    <string name="voice_coach_start_conversation">Start Conversation</string>
+    <string name="voice_coach_screen_title">AI Voice Coach</string>
+    <string name="voice_coach_screen_subtitle">Real-time voice wellness companion</string>
+    <string name="voice_coach_back_to_dashboard">Back to Dashboard</string>
+    <string name="startup_brand_title">NOURISH AI</string>
+    <string name="startup_badge_eyebrow">QUANTUM WELLNESS INTELLIGENCE</string>
+    <string name="startup_tagline">Your health. Your rhythm. Your intelligence.</string>
+    <string name="startup_ai_orb_desc">Nourish AI animated neural core orb</string>
+    <string name="startup_food_smoothie_desc">Green nutrient smoothie</string>
+    <string name="startup_food_salad_desc">Fresh organic wellness salad</string>
+    <string name="startup_food_fruit_desc">Antioxidant berry and fruit bowl</string>
+    <string name="startup_food_bowl_desc">Balanced superfood meal bowl</string>
+</resources>

@@ -1,0 +1,397 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.primaryGoal is string && data.primaryGoal.size() <= 100 &&
+             data.dietaryPreference is string && data.dietaryPreference.size() <= 100 &&
+             (!('allergies' in data) || (data.allergies is string && data.allergies.size() <= 300)) &&
+             (!('dietaryPreferences' in data) || (data.dietaryPreferences is string && data.dietaryPreferences.size() <= 500)) &&
+             (!('healthConditions' in data) || (data.healthConditions is string && data.healthConditions.size() <= 500)) &&
+             (!('age' in data) || (data.age is int && data.age >= 1 && data.age <= 130)) &&
+             (!('gender' in data) || (data.gender is string && data.gender.size() <= 50)) &&
+             (!('heightCm' in data) || (data.heightCm is number && data.heightCm >= 30 && data.heightCm <= 300)) &&
+             (!('weightKg' in data) || (data.weightKg is number && data.weightKg >= 10 && data.weightKg <= 500)) &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100)) &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
+             data.dailyCalorieTarget is int && data.dailyCalorieTarget >= 500 && data.dailyCalorieTarget <= 10000 &&
+             data.dailyWaterTargetMl is int && data.dailyWaterTargetMl >= 0 && data.dailyWaterTargetMl <= 10000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMeal(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.mealType is string && data.mealType.size() > 0 && data.mealType.size() <= 50 &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 150 &&
+             data.calories is int && data.calories >= 0 && data.calories <= 5000 &&
+             data.proteinGrams is int && data.proteinGrams >= 0 && data.proteinGrams <= 500 &&
+             data.carbsGrams is int && data.carbsGrams >= 0 && data.carbsGrams <= 1000 &&
+             data.fatGrams is int && data.fatGrams >= 0 && data.fatGrams <= 500 &&
+             data.date is string && data.date.size() == 10 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidScannedPlate(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.foodName is string && data.foodName.size() > 0 && data.foodName.size() <= 200 &&
+             data.estimatedCalories is int && data.estimatedCalories >= 0 && data.estimatedCalories <= 5000 &&
+             data.proteinGrams is int && data.proteinGrams >= 0 && data.proteinGrams <= 500 &&
+             data.carbsGrams is int && data.carbsGrams >= 0 && data.carbsGrams <= 1000 &&
+             data.fatGrams is int && data.fatGrams >= 0 && data.fatGrams <= 500 &&
+             data.date is string && data.date.size() == 10 &&
+             (!('analysisNotes' in data) || (data.analysisNotes is string && data.analysisNotes.size() <= 2000)) &&
+             (!('healthScore' in data) || (data.healthScore is int && data.healthScore >= 0 && data.healthScore <= 100)) &&
+             (!('mealType' in data) || (data.mealType is string && data.mealType.size() <= 50)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidDailyLog(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.date is string && data.date.size() == 10 &&
+             data.waterMl is int && data.waterMl >= 0 && data.waterMl <= 20000 &&
+             data.steps is int && data.steps >= 0 && data.steps <= 100000 &&
+             (!('activeMinutes' in data) || (data.activeMinutes is int && data.activeMinutes >= 0 && data.activeMinutes <= 1440)) &&
+             (!('distanceMeters' in data) || (data.distanceMeters is number && data.distanceMeters >= 0 && data.distanceMeters <= 200000)) &&
+             (!('activeCaloriesBurned' in data) || (data.activeCaloriesBurned is int && data.activeCaloriesBurned >= 0 && data.activeCaloriesBurned <= 15000)) &&
+             (!('cadenceSpm' in data) || (data.cadenceSpm is int && data.cadenceSpm >= 0 && data.cadenceSpm <= 300)) &&
+             (!('sleepHours' in data) || (data.sleepHours is number && data.sleepHours >= 0 && data.sleepHours <= 24)) &&
+             (!('mood' in data) || (data.mood is string && data.mood.size() <= 50)) &&
+             (!('bloodSugarMgDl' in data) || (data.bloodSugarMgDl is number && data.bloodSugarMgDl >= 0 && data.bloodSugarMgDl <= 1000)) &&
+             (!('systolicBp' in data) || (data.systolicBp is int && data.systolicBp >= 40 && data.systolicBp <= 300)) &&
+             (!('diastolicBp' in data) || (data.diastolicBp is int && data.diastolicBp >= 30 && data.diastolicBp <= 200)) &&
+             (!('pulseBpm' in data) || (data.pulseBpm is int && data.pulseBpm >= 30 && data.pulseBpm <= 250)) &&
+             (!('respiratoryRateBpm' in data) || (data.respiratoryRateBpm is int && data.respiratoryRateBpm >= 4 && data.respiratoryRateBpm <= 60)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMealPlan(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.dayOfWeek is string && data.dayOfWeek.size() > 0 && data.dayOfWeek.size() <= 50 &&
+             data.mealType is string && data.mealType.size() > 0 && data.mealType.size() <= 50 &&
+             data.recipeName is string && data.recipeName.size() > 0 && data.recipeName.size() <= 150 &&
+             data.description is string && data.description.size() <= 1500 &&
+             (!('caloriesEstimate' in data) || (data.caloriesEstimate is int && data.caloriesEstimate >= 0 && data.caloriesEstimate <= 5000)) &&
+             (!('ingredients' in data) || (data.ingredients is string && data.ingredients.size() <= 1000)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidChatMessage(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.role in ['user', 'model'] &&
+             data.content is string && data.content.size() > 0 && data.content.size() <= 10000 &&
+             (!('sources' in data) || (data.sources is list && data.sources.size() <= 15)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidMorningReport(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.date is string && data.date.size() == 10 &&
+             (!('fastingBloodSugar' in data) || (data.fastingBloodSugar is number && data.fastingBloodSugar >= 0 && data.fastingBloodSugar <= 1000)) &&
+             (!('postMealSugar' in data) || (data.postMealSugar is number && data.postMealSugar >= 0 && data.postMealSugar <= 1000)) &&
+             (!('systolicBp' in data) || (data.systolicBp is int && data.systolicBp >= 40 && data.systolicBp <= 300)) &&
+             (!('diastolicBp' in data) || (data.diastolicBp is int && data.diastolicBp >= 30 && data.diastolicBp <= 200)) &&
+             (!('pulseBpm' in data) || (data.pulseBpm is int && data.pulseBpm >= 30 && data.pulseBpm <= 250)) &&
+             (!('sleepQuality' in data) || (data.sleepQuality is string && data.sleepQuality.size() <= 50)) &&
+             (!('primarySymptoms' in data) || (data.primarySymptoms is string && data.primarySymptoms.size() <= 1000)) &&
+             (!('labReportNotes' in data) || (data.labReportNotes is string && data.labReportNotes.size() <= 1000)) &&
+             (!('customDietPlanSummary' in data) || (data.customDietPlanSummary is string && data.customDietPlanSummary.size() <= 2000)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMedication(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 150 &&
+             data.dosage is string && data.dosage.size() <= 100 &&
+             data.schedule is string && data.schedule.size() <= 100 &&
+             (!('purpose' in data) || (data.purpose is string && data.purpose.size() <= 150)) &&
+             (!('instructions' in data) || (data.instructions is string && data.instructions.size() <= 500)) &&
+             (!('isActive' in data) || data.isActive is bool) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isMutableDate(dateStr) {
+      let cutoff = request.time - duration.value(24, 'h');
+      let cutoffYmd = cutoff.year() * 10000 + cutoff.month() * 100 + cutoff.day();
+      let parts = dateStr.split('-');
+      return dateStr is string &&
+             dateStr.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+             (int(parts[0]) * 10000 + int(parts[1]) * 100 + int(parts[2])) >= cutoffYmd;
+    }
+
+    function isValidWorkoutSession(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.date is string && data.date.size() == 10 &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 120 &&
+             data.category is string && data.category.size() <= 60 &&
+             data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 43200 &&
+             (!('completedExercises' in data) || (data.completedExercises is int && data.completedExercises >= 0 && data.completedExercises <= 100)) &&
+             (!('totalExercises' in data) || (data.totalExercises is int && data.totalExercises >= 0 && data.totalExercises <= 100)) &&
+             (!('estimatedCaloriesKcal' in data) || (data.estimatedCaloriesKcal is int && data.estimatedCaloriesKcal >= 0 && data.estimatedCaloriesKcal <= 5000)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTrustedContact(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.phoneNumber is string && data.phoneNumber.size() > 0 && data.phoneNumber.size() <= 30 &&
+             (!('relationship' in data) || (data.relationship is string && data.relationship.size() <= 50)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTelemetryAudit(data) {
+      return data.userId is string && data.userId == request.auth.uid &&
+             data.date is string && data.date.size() == 10 &&
+             data.source is string && data.source.size() > 0 && data.source.size() <= 60 &&
+             data.steps is int && data.steps >= 0 && data.steps <= 100000 &&
+             (!('pulseBpm' in data) || (data.pulseBpm is int && data.pulseBpm >= 30 && data.pulseBpm <= 250)) &&
+             (!('sleepHours' in data) || (data.sleepHours is number && data.sleepHours >= 0 && data.sleepHours <= 24)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) && isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'primaryGoal', 'dietaryPreference', 'dailyCalorieTarget', 'dailyWaterTargetMl', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) && isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidUserProfile(incoming());
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /meals/{mealId} {
+        allow get: if isOwner(userId) && isValidId(mealId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(mealId) &&
+                         incoming().keys().hasAll(['userId', 'mealType', 'name', 'calories', 'proteinGrams', 'carbsGrams', 'fatGrams', 'date', 'createdAt', 'updatedAt']) &&
+                         isValidMeal(incoming()) &&
+                         isMutableDate(incoming().date);
+
+        allow update: if isOwner(userId) && isValidId(mealId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidMeal(incoming()) &&
+                         isMutableDate(existing().date) &&
+                         isMutableDate(incoming().date);
+
+        allow delete: if isOwner(userId) && isValidId(mealId) &&
+                         isMutableDate(existing().date);
+      }
+
+      match /meal_logs/{logId} {
+        allow get: if isOwner(userId) && isValidId(logId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(logId) &&
+                         incoming().keys().hasAll(['userId', 'mealType', 'name', 'calories', 'proteinGrams', 'carbsGrams', 'fatGrams', 'date', 'createdAt', 'updatedAt']) &&
+                         isValidMeal(incoming()) &&
+                         isMutableDate(incoming().date);
+
+        allow update: if isOwner(userId) && isValidId(logId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidMeal(incoming()) &&
+                         isMutableDate(existing().date) &&
+                         isMutableDate(incoming().date);
+
+        allow delete: if isOwner(userId) && isValidId(logId) &&
+                         isMutableDate(existing().date);
+      }
+
+      match /scanned_plates/{scanId} {
+        allow get: if isOwner(userId) && isValidId(scanId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(scanId) &&
+                         incoming().keys().hasAll(['userId', 'foodName', 'estimatedCalories', 'proteinGrams', 'carbsGrams', 'fatGrams', 'date', 'createdAt']) &&
+                         isValidScannedPlate(incoming()) &&
+                         isMutableDate(incoming().date);
+
+        allow update: if false; // scanned plate histories are immutable
+
+        allow delete: if isOwner(userId) && isValidId(scanId) &&
+                         isMutableDate(existing().date);
+      }
+
+      match /daily_logs/{dateStr} {
+        allow get: if isOwner(userId) && isValidId(dateStr);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(dateStr) &&
+                         incoming().keys().hasAll(['userId', 'date', 'waterMl', 'steps', 'createdAt', 'updatedAt']) &&
+                         isValidDailyLog(incoming()) &&
+                         incoming().date == dateStr &&
+                         isMutableDate(dateStr);
+
+        allow update: if isOwner(userId) && isValidId(dateStr) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().date == dateStr &&
+                         isValidDailyLog(incoming()) &&
+                         isMutableDate(dateStr);
+
+        allow delete: if false; // daily health logs are permanently preserved
+      }
+
+      match /meal_plans/{planId} {
+        allow get: if isOwner(userId) && isValidId(planId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(planId) &&
+                         incoming().keys().hasAll(['userId', 'dayOfWeek', 'mealType', 'recipeName', 'description', 'createdAt', 'updatedAt']) &&
+                         isValidMealPlan(incoming());
+
+        allow update: if isOwner(userId) && isValidId(planId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidMealPlan(incoming());
+
+        allow delete: if isOwner(userId) && isValidId(planId);
+      }
+
+      match /chat_messages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(messageId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(messageId) &&
+                         incoming().keys().hasAll(['userId', 'role', 'content', 'createdAt']) &&
+                         isValidChatMessage(incoming());
+
+        allow update: if false; // chat messages are append-only
+
+        allow delete: if isOwner(userId) && isValidId(messageId);
+      }
+
+      match /chat_history/{chatId} {
+        allow get: if isOwner(userId) && isValidId(chatId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(chatId) &&
+                         incoming().keys().hasAll(['userId', 'role', 'content', 'createdAt']) &&
+                         isValidChatMessage(incoming());
+
+        allow update: if false; // chat history entries are append-only
+
+        allow delete: if isOwner(userId) && isValidId(chatId);
+      }
+
+      match /morning_reports/{dateStr} {
+        allow get: if isOwner(userId) && isValidId(dateStr);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(dateStr) &&
+                         incoming().keys().hasAll(['userId', 'date', 'createdAt', 'updatedAt']) &&
+                         isValidMorningReport(incoming()) &&
+                         incoming().date == dateStr &&
+                         isMutableDate(dateStr);
+
+        allow update: if isOwner(userId) && isValidId(dateStr) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().date == dateStr &&
+                         isValidMorningReport(incoming()) &&
+                         isMutableDate(dateStr);
+
+        allow delete: if false; // morning clinical logs are permanently preserved
+      }
+
+      match /medications/{medId} {
+        allow get: if isOwner(userId) && isValidId(medId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(medId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'dosage', 'schedule', 'createdAt', 'updatedAt']) &&
+                         isValidMedication(incoming());
+
+        allow update: if isOwner(userId) && isValidId(medId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidMedication(incoming());
+
+        allow delete: if isOwner(userId) && isValidId(medId);
+      }
+
+      match /workout_sessions/{sessionId} {
+        allow get: if isOwner(userId) && isValidId(sessionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(sessionId) &&
+                         incoming().keys().hasAll(['userId', 'date', 'title', 'category', 'durationSeconds', 'createdAt', 'updatedAt']) &&
+                         isValidWorkoutSession(incoming()) &&
+                         isMutableDate(incoming().date);
+
+        allow update: if false; // completed workouts are immutable once recorded
+
+        allow delete: if isOwner(userId) && isValidId(sessionId) &&
+                         isMutableDate(existing().date);
+      }
+
+      match /trusted_contacts/{contactId} {
+        allow get: if isOwner(userId) && isValidId(contactId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(contactId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'phoneNumber', 'createdAt', 'updatedAt']) &&
+                         isValidTrustedContact(incoming());
+
+        allow update: if isOwner(userId) && isValidId(contactId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTrustedContact(incoming());
+
+        allow delete: if isOwner(userId) && isValidId(contactId);
+      }
+
+      match /telemetry_audit/{auditId} {
+        allow get: if isOwner(userId) && isValidId(auditId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) && isValidId(auditId) &&
+                         incoming().keys().hasAll(['userId', 'date', 'source', 'steps', 'createdAt']) &&
+                         isValidTelemetryAudit(incoming());
+
+        allow update: if false; // audit trail is strictly append-only
+        allow delete: if false; // audit trail cannot be deleted
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

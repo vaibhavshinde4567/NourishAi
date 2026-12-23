@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile, dietary preferences, and personal nutrition goals.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address."
+        },
+        "primaryGoal": {
+          "type": "string",
+          "description": "Main health or nutrition goal."
+        },
+        "dietaryPreference": {
+          "type": "string",
+          "description": "Selected dietary pattern or preference."
+        },
+        "allergies": {
+          "type": "string",
+          "description": "Known allergies or restricted ingredients."
+        },
+        "dailyCalorieTarget": {
+          "type": "integer",
+          "description": "Target daily calories in kcal."
+        },
+        "dailyWaterTargetMl": {
+          "type": "integer",
+          "description": "Target daily water intake in millilitres."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "primaryGoal", "dietaryPreference", "dailyCalorieTarget", "dailyWaterTargetMl", "createdAt", "updatedAt"]
+    },
+    "MealItem": {
+      "title": "MealItem",
+      "description": "A recorded meal or snack entry in the user's food diary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["Breakfast", "Lunch", "Dinner", "Snack"],
+          "description": "Type of meal."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name or description of food."
+        },
+        "calories": {
+          "type": "integer",
+          "description": "Estimated calories in kcal."
+        },
+        "proteinGrams": {
+          "type": "integer",
+          "description": "Protein in grams."
+        },
+        "carbsGrams": {
+          "type": "integer",
+          "description": "Carbohydrates in grams."
+        },
+        "fatGrams": {
+          "type": "integer",
+          "description": "Fats in grams."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date string in YYYY-MM-DD format."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or ingredient details."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp."
+        }
+      },
+      "required": ["userId", "mealType", "name", "calories", "proteinGrams", "carbsGrams", "fatGrams", "date", "createdAt", "updatedAt"]
+    },
+    "ScannedPlate": {
+      "title": "ScannedPlate",
+      "description": "Plate scanner image analysis result with itemized macros and health score.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "foodName": {
+          "type": "string",
+          "description": "Identified name of scanned plate."
+        },
+        "estimatedCalories": {
+          "type": "integer",
+          "description": "Estimated calories."
+        },
+        "proteinGrams": {
+          "type": "integer",
+          "description": "Protein in grams."
+        },
+        "carbsGrams": {
+          "type": "integer",
+          "description": "Carbohydrates in grams."
+        },
+        "fatGrams": {
+          "type": "integer",
+          "description": "Fats in grams."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date string in YYYY-MM-DD format."
+        },
+        "analysisNotes": {
+          "type": "string",
+          "description": "Clinical breakdown or recipe notes."
+        },
+        "healthScore": {
+          "type": "integer",
+          "description": "Health score from 1 to 100."
+        },
+        "mealType": {
+          "type": "string",
+          "description": "Meal slot (Breakfast, Lunch, Dinner, Snack)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        }
+      },
+      "required": ["userId", "foodName", "estimatedCalories", "proteinGrams", "carbsGrams", "fatGrams", "date", "createdAt"]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily overall wellness log including water, movement, and mood.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date string in YYYY-MM-DD format."
+        },
+        "waterMl": {
+          "type": "integer",
+          "description": "Total water consumed in millilitres."
+        },
+        "steps": {
+          "type": "integer",
+          "description": "Daily step count."
+        },
+        "sleepHours": {
+          "type": "number",
+          "description": "Recorded sleep hours."
+        },
+        "mood": {
+          "type": "string",
+          "description": "Daily mood reflection."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp."
+        }
+      },
+      "required": ["userId", "date", "waterMl", "steps", "createdAt", "updatedAt"]
+    },
+    "MealPlan": {
+      "title": "MealPlan",
+      "description": "Weekly meal schedule item.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "description": "Day of the week."
+        },
+        "mealType": {
+          "type": "string",
+          "description": "Breakfast, Lunch, Dinner, Snack."
+        },
+        "recipeName": {
+          "type": "string",
+          "description": "Title of the planned meal."
+        },
+        "description": {
+          "type": "string",
+          "description": "Summary or preparation instructions."
+        },
+        "caloriesEstimate": {
+          "type": "integer",
+          "description": "Estimated calories."
+        },
+        "ingredients": {
+          "type": "string",
+          "description": "Ingredients list or notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp."
+        }
+      },
+      "required": ["userId", "dayOfWeek", "mealType", "recipeName", "description", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Persistent chat history between the user and Nutri AI coach.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Role of the message sender."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        }
+      },
+      "required": ["userId", "role", "content", "createdAt"]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "Recorded completed fitness or yoga workout session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "durationSeconds": { "type": "integer" },
+        "completedExercises": { "type": "integer" },
+        "totalExercises": { "type": "integer" },
+        "estimatedCaloriesKcal": { "type": "integer" },
+        "provenance": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "title", "category", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "TrustedContact": {
+      "title": "TrustedContact",
+      "description": "User-configured trusted emergency contact.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "relationship": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phoneNumber", "createdAt", "updatedAt"]
+    },
+    "TelemetryAuditEntry": {
+      "title": "TelemetryAuditEntry",
+      "description": "Append-only late telemetry audit log protecting immutable historical daily logs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "source": { "type": "string" },
+        "steps": { "type": "integer" },
+        "pulseBpm": { "type": "integer" },
+        "sleepHours": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "source", "steps", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User profile document keyed by user UID."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "MealItem" },
+      "description": "User's logged food entries."
+    },
+    "/users/{userId}/meal_logs/{logId}": {
+      "schema": { "$ref": "MealItem" },
+      "description": "User daily meal logs with macro breakdown."
+    },
+    "/users/{userId}/scanned_plates/{scanId}": {
+      "schema": { "$ref": "ScannedPlate" },
+      "description": "User scanned plate histories and multimodal calorie analysis."
+    },
+    "/users/{userId}/daily_logs/{dateStr}": {
+      "schema": { "$ref": "DailyLog" },
+      "description": "Daily hydration, activity, and wellness metrics."
+    },
+    "/users/{userId}/meal_plans/{planId}": {
+      "schema": { "$ref": "MealPlan" },
+      "description": "Weekly meal plans."
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Persistent AI nutrition chat messages."
+    },
+    "/users/{userId}/chat_history/{chatId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Nutri AI chat messages and coaching sessions."
+    },
+    "/users/{userId}/workout_sessions/{sessionId}": {
+      "schema": { "$ref": "WorkoutSession" },
+      "description": "Completed workout and yoga sessions."
+    },
+    "/users/{userId}/trusted_contacts/{contactId}": {
+      "schema": { "$ref": "TrustedContact" },
+      "description": "Trusted contacts for emergency assistance."
+    },
+    "/users/{userId}/telemetry_audit/{auditId}": {
+      "schema": { "$ref": "TelemetryAuditEntry" },
+      "description": "Append-only late telemetry audit log."
+    }
+  }
+}

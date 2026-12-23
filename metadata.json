@@ -1,0 +1,6 @@
+{
+  "name": "Nourish AI",
+  "description": "Personalized nutrition, meal planning, and health monitoring companion with AI coaching and food journaling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,847 @@
+# MASTER UI/UX TRANSFORMATION PROMPT — NOURISH AI
+## Project: Complete Premium Visual & Motion Redesign Without Functional Changes
+
+You are acting as a world-class UI/UX designer, senior Android developer, creative director, motion designer, and Kotlin Jetpack Compose specialist.
+
+I have provided you with the complete existing source code of my Android application, **NOURISH AI**, along with multiple visual references.
+
+Your assignment is to transform its entire visual experience into an exceptionally polished, futuristic, premium, immersive, interactive, AI-powered wellness application.
+
+I want the application to look and feel like a professionally designed next-generation commercial product.
+
+However, there is ONE ABSOLUTELY NON-NEGOTIABLE REQUIREMENT:
+
+# 1. FUNCTIONALITY MUST REMAIN 100% UNCHANGED
+
+My existing application already has working functionality, navigation, Firebase integration, authentication, AI features, data processing, and other implementations.
+
+**I ONLY WANT A UI/UX AND VISUAL DESIGN TRANSFORMATION.**
+
+Do not rebuild the application from scratch.
+
+Do not simplify the application.
+
+Do not remove existing screens, features, components, buttons, forms, fields, menus, options, charts, cards, settings, or navigation items.
+
+Do not replace working functionality with decorative placeholders.
+
+Do not introduce mock functionality.
+
+Do not change how any existing feature operates.
+
+Think of this project as a fully working application that needs a complete professional visual makeover, not a new application that needs to be developed.
+
+### Strict preservation rules
+
+1. Preserve all existing functionalities and user workflows.
+2. Preserve Firebase Authentication, Google Sign-In, Firestore, repositories, APIs, and existing backend integrations.
+3. Preserve all existing data models, ViewModels, business logic, calculations, and state management.
+4. Preserve camera, gallery, image processing, AI meal scanning, OCR, and other integrations.
+5. Preserve the Nutri AI chatbot, streaming responses, and its existing guardrails.
+6. Preserve the AI Voice Coach, microphone, audio sessions, transcript, mute, reconnect, and call termination functionality.
+7. Preserve all existing navigation routes, deep links, bottom navigation, and drawer functionality.
+8. Preserve all existing button actions, callbacks, event handling, and input validation.
+9. Preserve loading states, error states, empty states, success states, and conditional UI.
+10. Preserve existing test tags, accessibility semantics, and important component identifiers.
+11. Preserve the existing application identity, name, and purpose.
+12. Never delete existing content just to make a page look cleaner.
+
+You may redesign the presentation of existing components, rearrange their visual hierarchy, improve spacing, typography, gradients, images, animations, layouts, and transitions.
+
+You may create reusable visual components and animation utilities.
+
+However, their original functionality and data connections must remain intact.
+
+**Never sacrifice functionality for visual appearance.**
+
+# 2. FIRST AUDIT THE ENTIRE EXISTING PROJECT
+
+Before modifying any code, carefully inspect the provided ZIP.
+
+This is an existing Kotlin Android application built with Jetpack Compose.
+
+Study the existing:
+
+- MainActivity and application entry point.
+- MainAppNavigation and all existing routes.
+- Authentication and onboarding.
+- Every individual screen and reusable component.
+- Existing theme, colours, typography, and motion utilities.
+- Data models, repositories, ViewModels, and callbacks.
+- Existing images and drawable resources.
+- Existing animations and state-dependent UI.
+
+Create an internal feature inventory before implementing the redesign.
+
+Do not assume a screen has no functionality simply because it looks basic.
+
+Pay particular attention to `MotionUtils.kt`, which already contains useful animation and visual utilities such as:
+
+- bouncyClickable
+- rememberBreathingScale
+- rememberGlowingAlpha
+- glassCard
+- neonGlowCard
+
+Reuse and enhance these existing facilities wherever appropriate instead of unnecessarily duplicating them.
+
+# 3. NEW VISUAL IDENTITY — NOURISH AI
+
+Create a premium visual language inspired by the supplied references.
+
+The desired aesthetic is a combination of:
+
+- Futuristic AI interfaces.
+- Premium dark-mode applications.
+- Immersive glassmorphism.
+- Cinematic food photography.
+- Smooth 3D-inspired animations.
+- Holographic AI visualisations.
+- Elegant wellness dashboards.
+- Soft neon lighting and ambient particles.
+
+### Core colour direction
+
+Use a very dark, rich background rather than ordinary flat black.
+
+Suggested palette:
+
+- Obsidian black: #05070B
+- Deep midnight: #080D14
+- Deep emerald: #071B17
+- Forest green: #102B23
+- Neon mint: #00F5B8
+- Soft mint: #9BFFD4
+- Electric cyan: #18CFFF
+- Deep violet: #7652FF
+- Soft lavender: #B99AFF
+- Warm food accent: #FF986B
+- Premium white: #F5F7FA
+
+Preserve the recognisable Nourish AI emerald and mint identity.
+
+Introduce cyan and violet selectively for AI-related elements, lighting, visual effects, voice visualisations, and futuristic elements.
+
+Do not make every element neon.
+
+The overall application must remain sophisticated, readable, and comfortable to use.
+
+### Backgrounds
+
+Avoid plain, lifeless backgrounds.
+
+Use a combination of:
+
+- Radial gradient illumination.
+- Very subtle ambient light.
+- Dark emerald-to-black transitions.
+- Soft violet or cyan glows.
+- Subtle particle environments.
+- Atmospheric floating elements.
+- Layered depth and blurred lighting.
+
+Background effects should remain subtle enough that the actual application content stays readable.
+
+### Cards and surfaces
+
+Transform conventional cards into beautiful, premium surfaces using:
+
+- Translucent glass effects.
+- Soft gradients.
+- Fine illuminated borders.
+- Subtle inner highlights.
+- Layered shadows.
+- Rounded, consistent corners.
+- Carefully controlled reflections.
+- Gentle depth and elevation.
+
+Avoid making every card identical.
+
+Use different layouts and visual compositions where appropriate.
+
+# 4. MAKE MOTION A CORE PART OF THE ENTIRE APPLICATION
+
+This is extremely important.
+
+I do not want an application where only the buttons animate.
+
+**Every screen must have at least one meaningful, continuous, or interaction-triggered motion element.**
+
+The application should feel alive.
+
+Motion must be smooth, polished, natural, and intentional.
+
+Do not use random movement just for decoration.
+
+### Motion system
+
+Implement a consistent motion language:
+
+- Smooth fade-in and fade-out.
+- Gentle scale and depth transitions.
+- Floating and levitating elements.
+- Soft breathing animations.
+- Slow rotations.
+- Continuous particle movement.
+- Glowing and pulsing light.
+- Animated gradients.
+- Animated charts.
+- Smooth horizontal movement.
+- Spring-based touch responses.
+- Elegant screen transitions.
+- Staggered content appearances.
+- Subtle parallax.
+
+Use native Jetpack Compose animation APIs and existing project dependencies wherever possible.
+
+Do not introduce unnecessary heavy libraries.
+
+Use infinite animations carefully and optimise them for Android performance.
+
+### Mandatory movement rule
+
+For every screen, identify at least one suitable animation and implement it.
+
+Some screens may have multiple animations.
+
+However, avoid visual overload.
+
+Animations should never obstruct buttons, text, forms, scrolling, or other interactions.
+
+Respect Android accessibility settings and reduced-motion preferences where possible.
+
+# 5. REDESIGN THE SIGN-IN SCREEN
+
+The sign-in page must become one of the most visually impressive parts of the application.
+
+Currently, it should no longer feel like a simple authentication form.
+
+Create a cinematic, immersive welcome experience.
+
+### Background
+
+Use a very dark obsidian/emerald environment.
+
+Add subtle floating particles, ambient lighting, and soft gradients.
+
+### Floating healthy food elements
+
+Create a beautiful 3D-inspired composition using existing food images from the project.
+
+Inspect and reuse the available images, including:
+
+- img_green_smoothie
+- img_plate_avocado_toast
+- img_plate_berry_chia
+- img_plate_green_detox
+- img_plate_quinoa_bowl
+- img_plate_rainbow_salad
+- img_plate_roasted_veggies
+- img_plate_salmon_grain
+- img_plate_turmeric_curry
+- img_superfood_bowl
+- img_nutri_robot_chef
+
+Display selected healthy food images as floating visual objects around the screen.
+
+Use different sizes, depths, and positions.
+
+Add subtle independent vertical floating movement, gentle rotation, scale variation, and soft glow.
+
+Use a layered parallax effect where practical.
+
+The food images must feel like elegant floating objects, not ordinary static thumbnails.
+
+Keep the centre of the screen visually balanced.
+
+### Brand presentation
+
+Make the NOURISH AI branding prominent and elegant.
+
+Use beautiful typography with a clear hierarchy.
+
+A possible headline:
+
+"Your health. Your rhythm. Your intelligence."
+
+Supporting text:
+
+"Personalised nutrition and intelligent wellness, designed around you."
+
+Keep the existing wording and branding where appropriate.
+
+### Authentication controls
+
+Completely preserve existing authentication functionality.
+
+Restyle the existing sign-in buttons into premium glass or illuminated gradient buttons.
+
+Add:
+
+- Beautiful press animations.
+- Elegant loading indicators.
+- Smooth error-state presentation.
+- Subtle entrance animations.
+- Beautiful interaction feedback.
+
+Do not alter the Google Sign-In implementation, CredentialManager, Firebase authentication, or authentication callbacks.
+
+# 6. REDESIGN THE HOME SCREEN
+
+The Home Screen should feel like a beautiful immersive wellness experience.
+
+Avoid a conventional vertically stacked collection of boring cards.
+
+Create a visually rich composition with multiple layers.
+
+### Hero section
+
+Design an impressive hero area containing:
+
+- Elegant welcome headline.
+- Beautiful glowing ambient background.
+- Floating food photography.
+- A refined Nourish AI brand element.
+- Existing primary navigation actions.
+
+Add subtle movement to the hero elements.
+
+### CONTINUOUS HEALTHY FOOD CAROUSEL — VERY IMPORTANT
+
+I specifically want the Healthy Kitchen food images to continuously move horizontally in a seamless loop.
+
+Create a beautiful horizontal auto-scrolling food showcase.
+
+Use existing dish images and recipe data.
+
+Requirements:
+
+- Continuous horizontal movement.
+- Seamless looping without a visible jump.
+- Multiple food images visible together.
+- Different image sizes where appropriate.
+- Rounded image compositions.
+- Soft glows and depth.
+- Attractive text labels and existing recipe information where suitable.
+- Pause or slow the automatic movement while the user interacts.
+- Preserve existing tap actions and recipe navigation.
+
+The carousel should feel like a premium food discovery experience.
+
+Do not create fake food entries or alter recipe information.
+
+### Other Home Screen sections
+
+Upgrade:
+
+- Meet Nutri AI.
+- Your Weekly Rhythm.
+- Progress, Not Pressure.
+- Nourish Workspace.
+- Nourish Method.
+- Common Questions.
+
+Use polished visual hierarchy, beautiful illustrations or available assets, subtle animated transitions, glowing accents, and interactive cards.
+
+Every section should feel intentionally designed.
+
+# 7. REDESIGN EVERY EXISTING SCREEN
+
+Do not redesign only the Home Screen.
+
+The entire application must follow the new visual identity.
+
+All the following screens must receive a proper visual upgrade while preserving their functionality.
+
+### A. Dashboard
+
+Make this feel like a premium AI health command centre.
+
+Upgrade:
+
+- Greeting and profile area.
+- Date selector.
+- Daily calorie progress.
+- Macro cards.
+- Food recommendations.
+- Today's Meals.
+- Step counter.
+- Activity information.
+- Blood glucose and BP information.
+- Existing dashboard charts and health statistics.
+- Voice Coach entry point.
+
+Introduce:
+
+- Animated circular progress rings.
+- Smooth graph-drawing animations.
+- Elegant metric cards.
+- Subtle floating highlights.
+- Beautiful food image cards.
+- Animated progress indicators.
+
+All metrics must continue displaying the actual existing values.
+
+Never generate random or fake health metrics.
+
+### B. Nutri AI Chat Screen
+
+Transform the chatbot into a sophisticated AI assistant interface.
+
+Create:
+
+- A beautiful AI identity/header.
+- Premium conversational message bubbles.
+- Better spacing and typography.
+- An elegant message input dock.
+- Refined microphone and send buttons.
+- A glowing animated assistant indicator.
+- Smooth message entrance transitions.
+- Animated typing indicators.
+- Elegant streaming response presentation.
+
+The chatbot should feel like a premium intelligent companion.
+
+Do not change its AI prompts, request handling, streaming implementation, guardrails, or response processing.
+
+### C. AI Voice Coach — PRIORITY SCREEN
+
+Make the Voice Coach one of the most visually impressive screens.
+
+Use the supplied references featuring glowing circular objects, particle spheres, holographic rings, and futuristic AI energy visualisations.
+
+Create a beautiful central AI orb.
+
+The orb should have:
+
+- Multiple glowing circular layers.
+- Soft cyan, violet, and mint lighting.
+- Rotating orbital rings.
+- Animated particles.
+- Smooth breathing and expansion effects.
+- Dynamic visual intensity according to the existing voice session state.
+- Beautiful transitions between idle, connecting, listening, speaking, and ended states.
+
+When the AI is listening, make the orb feel responsive.
+
+When the AI is speaking, create a more expressive visual state.
+
+If actual audio amplitude or analyser data is already available, use it for a real-time waveform or visual response.
+
+Do not fabricate audio data.
+
+Make the microphone and end-call controls beautiful and intuitive.
+
+Improve transcript presentation using elegant conversation cards and smooth transitions.
+
+Preserve every existing voice-call behaviour, mute function, audio session, transcript, reconnect action, error state, and call lifecycle.
+
+### D. Food Scanner
+
+Make the meal scanner feel like advanced computer vision technology.
+
+Create:
+
+- A premium camera interface.
+- Beautiful scanning frames.
+- Subtle scanning light animation.
+- A futuristic target/reticle.
+- Elegant capture controls.
+- Beautiful result presentation.
+- Refined nutrition breakdown cards.
+- Animated calorie and macro indicators.
+
+The scanning animation should run according to the actual existing scanning/analyzing state.
+
+Do not make a fake scanning process run continuously when the camera is idle.
+
+Preserve camera permissions, gallery access, image resizing, Gemini analysis, error handling, and diary saving.
+
+### E. Healthy Kitchen / Recipes
+
+Transform this into a premium culinary discovery experience.
+
+Use rich food imagery.
+
+Create:
+
+- Beautiful recipe cards.
+- Elegant horizontal image carousels.
+- Attractive category selectors.
+- Animated filter transitions.
+- Beautiful recipe-detail layouts.
+- Premium ingredient checklist cards.
+- Interactive preparation steps.
+- Refined nutrition indicators.
+- Beautiful YouTube video entry controls.
+
+Food should look visually attractive, realistic, and appetising.
+
+Reuse existing recipe data.
+
+Preserve all existing search, categories, filters, ingredients, nutritional information, preparation instructions, and links.
+
+### F. Food Explorer
+
+Create a beautiful ingredient discovery experience.
+
+Include visually appealing food categories, elegant image tiles, smooth horizontal category navigation, subtle image motion, and polished search interactions.
+
+Preserve all existing food data, search, filtering, and diary logging.
+
+### G. Meal Planner
+
+Create a polished intelligent meal-planning interface.
+
+Improve:
+
+- Calendar and date selection.
+- Meal cards.
+- Daily planning sections.
+- Nutrition summaries.
+- Meal slots.
+- Existing AI-generated recommendations.
+
+Use beautiful food image composition and smooth selection transitions.
+
+Preserve all existing meal-planning logic and actions.
+
+### H. Food Diary / Tracker
+
+Create a sophisticated tracking dashboard.
+
+Improve:
+
+- Daily food log.
+- Meal sections.
+- Nutrition totals.
+- Water tracker.
+- Progress indicators.
+- Food entry controls.
+- History navigation.
+
+Use attractive animated progress elements while retaining all actual logged data.
+
+### I. Activity & Steps
+
+Use an advanced fitness dashboard appearance.
+
+Include:
+
+- Animated step progress.
+- Elegant circular activity rings.
+- Beautiful charts.
+- Activity metric cards.
+- Subtle motion in visual indicators.
+
+Preserve actual sensor data, Health Connect integration, permissions, and calculation logic.
+
+### J. Sleep & Rest
+
+Use an immersive dark midnight visual style.
+
+Add:
+
+- A glowing sleep visualisation.
+- Gentle breathing rings.
+- Subtle floating stars or particles.
+- Elegant sleep metrics.
+- Smooth chart transitions.
+
+Do not invent sleep records.
+
+### K. Insights & Reports
+
+Design this like a professional analytical dashboard.
+
+Use:
+
+- Beautiful data visualisations.
+- Animated graphs.
+- Gradient chart highlights.
+- Elegant metric cards.
+- Clear comparisons and information hierarchy.
+
+Preserve all real source values and calculations.
+
+### L. Health & Vitals
+
+Make this a clean premium clinical wellness dashboard.
+
+Improve vital cards, measurement displays, progress visualisations, and data-entry presentation.
+
+Health information must remain extremely readable.
+
+### M. Disorder Care Hub
+
+Make the information presentation feel like a modern clinical knowledge platform.
+
+Use:
+
+- Elegant condition cards.
+- Clearly differentiated information sections.
+- Beautiful category indicators.
+- Smooth expandable sections.
+- Refined search and filtering.
+
+Do not modify clinical content, thresholds, warnings, or existing navigation.
+
+### N. Medications & OCR
+
+Create a premium medicine management interface.
+
+Improve medication cards, schedule layout, prescription scanner presentation, and OCR results.
+
+Use an animated scanning indicator only during actual OCR processing.
+
+Preserve all medication data, schedule actions, OCR, and persistence.
+
+### O. Community & Grocery
+
+Give this page an attractive social-wellness appearance.
+
+Improve cards, categories, lists, interaction feedback, and section hierarchy.
+
+Preserve all existing community and grocery-related capabilities.
+
+### P. Onboarding / Health Setup
+
+Make the onboarding process beautiful and welcoming.
+
+Use smooth transitions between steps, elegant input cards, refined selectors, and an attractive progress indicator.
+
+Preserve every existing question, field, validation, and saved value.
+
+### Q. How It Works and Our Approach
+
+Turn these into visually engaging presentation screens.
+
+Use elegant animated process diagrams, connecting lines, floating visual elements, and attractive information cards.
+
+Preserve all existing explanations and content.
+
+### R. Care Screen
+
+Give this a polished, accessible, premium care experience.
+
+Preserve all existing information and actions.
+
+### S. Trends & Rhythm
+
+Create a beautiful data visualisation experience with animated graphs, elegant metric cards, and subtle background lighting.
+
+Preserve all real data.
+
+### T. Settings & Profile
+
+Make settings feel like a polished modern application.
+
+Improve profile presentation, preference cards, toggles, section spacing, and navigation.
+
+Do not remove any settings, options, account actions, or configuration fields.
+
+# 8. GLOBAL NAVIGATION AND INTERACTION DESIGN
+
+Redesign the existing navigation presentation without changing its behaviour.
+
+The bottom navigation should feel like a premium floating glass dock.
+
+Requirements:
+
+- Translucent dark glass background.
+- Elegant rounded design.
+- Refined icons.
+- Animated active indicator.
+- Soft selected-state glow.
+- Beautiful tactile press response.
+- Smooth transitions between selected destinations.
+
+Improve the existing drawer as well.
+
+Do not remove any navigation destinations.
+
+Do not change their routes.
+
+Keep all navigation actions and deep links working.
+
+# 9. PREMIUM INTERACTION DETAILS
+
+Add polished interaction feedback throughout the application:
+
+- Buttons should have smooth spring-based press responses.
+- Cards should subtly respond to touch.
+- Selected filters should animate smoothly.
+- Expandable sections should transition naturally.
+- Charts should animate into view.
+- Progress indicators should animate gracefully.
+- Floating elements should move independently.
+- Navigation changes should feel smooth.
+- Image cards should have subtle depth and visual emphasis.
+- Loading states should have custom polished animations.
+- Dialogs and bottom sheets should have refined entrances and exits.
+
+Use animations that enhance the experience without affecting responsiveness.
+
+# 10. TYPOGRAPHY AND LAYOUT
+
+Improve the visual hierarchy of every screen.
+
+Use:
+
+- Clean modern typography.
+- Strong, elegant headings.
+- Comfortable body-text sizes.
+- Consistent spacing.
+- Proper alignment.
+- Refined iconography.
+- Attractive section labels.
+- Beautiful numeric displays.
+
+Avoid tiny text.
+
+Avoid excessive text compression.
+
+Do not remove useful information just to create empty space.
+
+Maintain excellent readability on different Android screen sizes.
+
+The layouts must remain responsive and mobile-friendly.
+
+# 11. IMAGE AND VISUAL ASSET GUIDELINES
+
+Prioritise the high-quality images already included in the project.
+
+Inspect both drawable resources and other available project image assets.
+
+Use food imagery intelligently.
+
+Do not stretch images.
+
+Use suitable image scaling and rounded clipping.
+
+Create a consistent visual language for image cards.
+
+Where a new visual asset is genuinely necessary, add it carefully without replacing or deleting existing assets.
+
+Avoid low-quality placeholders, generic emoji as major illustrations, and unrelated stock imagery.
+
+Use 3D-inspired visuals and gradients where actual 3D assets are not available.
+
+# 12. TECHNICAL IMPLEMENTATION REQUIREMENTS
+
+The project must remain a native Android Kotlin Jetpack Compose application.
+
+Use existing Android and Jetpack Compose dependencies wherever possible.
+
+Prefer:
+
+- Jetpack Compose animation APIs.
+- Canvas-based effects where appropriate.
+- Infinite transitions.
+- Animated visibility.
+- Spring and tween animations.
+- Graphics layers.
+- Native Compose layout and drawing tools.
+- Reusable composables.
+- Existing theme utilities.
+
+Do not unnecessarily introduce WebViews, web-based screens, heavy external animation frameworks, or additional dependencies.
+
+Use reusable components for consistency.
+
+Avoid duplicating large animation implementations across different files.
+
+Keep code readable, modular, maintainable, and efficient.
+
+Make sure all animations are lifecycle-aware and do not continue consuming unnecessary resources when their screens are not active.
+
+Avoid memory leaks, excessive recompositions, and heavy rendering.
+
+Do not let animations interfere with accessibility, scrolling, touch input, or existing functionality.
+
+# 13. FILES AND CODE THAT MUST BE PROTECTED
+
+Treat the following as protected functional foundations:
+
+- MainActivity.kt
+- MainAppNavigation.kt and its route contracts
+- AuthManager and authentication implementation
+- Repository implementations
+- Data model classes
+- ViewModels
+- Google Fit / Health Connect integration
+- Firebase integration and configuration
+- API-key handling
+- Firestore rules and data persistence
+- Camera and image processing integrations
+- AI request and response processing
+- Voice session and audio logic
+- AndroidManifest permissions and intent configuration
+
+You may make carefully justified changes to UI-related sections of files when needed.
+
+However, do not rewrite, remove, or alter the business logic inside these files.
+
+Preserve public composable parameters and callback contracts so existing integrations continue to work.
+
+When in doubt, create a reusable visual wrapper around existing functional components rather than rewriting their internal behaviour.
+
+Do not alter Gradle dependencies unless absolutely essential, and never remove an existing dependency.
+
+# 14. COMPLETION AND TESTING REQUIREMENTS
+
+Do not stop after redesigning the login screen and Home Screen.
+
+Do not provide only a design proposal.
+
+Implement the complete visual transformation across the existing application.
+
+After implementation:
+
+1. Check that every original screen still exists.
+2. Check that every original navigation route still works.
+3. Check that all existing buttons and controls retain their callbacks.
+4. Check authentication and sign-in behaviour.
+5. Check Nutri AI chat and voice functionality.
+6. Check camera, gallery, food scanning, and OCR presentation without altering their logic.
+7. Check forms, validation, and input interactions.
+8. Check scrolling and horizontal carousels.
+9. Check screen transitions and animation behaviour.
+10. Check that existing real data remains connected.
+11. Check Android responsiveness and visual consistency.
+12. Build the application using the existing Gradle configuration.
+13. Run available unit tests and fix any build or compilation errors caused by the redesign.
+
+Do not claim a test passed unless it was actually executed successfully.
+
+If a particular integration cannot be tested in the current environment, preserve it and clearly state that limitation.
+
+# 15. FINAL DESIGN EXPECTATION
+
+The completed application should feel like a combination of:
+
+- A premium AI wellness assistant.
+- A sophisticated health dashboard.
+- A next-generation food discovery platform.
+- An immersive AI voice experience.
+- A beautifully designed modern Android application.
+
+It must feel visually alive.
+
+Every screen should have a carefully considered visual identity while maintaining one consistent design system.
+
+I want users to open Nourish AI and immediately feel that they are using something special.
+
+I want beautiful lighting, elegant depth, premium cards, cinematic food images, smooth transitions, holographic AI effects, and continuous subtle animations throughout the experience.
+
+But the most important principle must remain:
+
+**NEW LOOK. NEW EXPERIENCE. SAME APP. SAME FEATURES. SAME FUNCTIONALITY.**
+
+Do not remove anything that already works.
+
+Do not simplify anything that already exists.
+
+Do not change what Nourish AI does.
+
+Make the existing Nourish AI look extraordinary.
