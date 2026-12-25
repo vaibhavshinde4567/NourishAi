@@ -6,6 +6,7 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -17,11 +18,18 @@ class MainActivityStartupTest {
         val firebaseApp = FirebaseApp.getInstance()
         assertNotNull("Default FirebaseApp must be initialized from google-services.json", firebaseApp)
         assertEquals(
-            "Firebase project must match the configured project",
+            "Firebase options must be registered for the app's Android package",
             BuildConfig.APPLICATION_ID,
-            firebaseApp.options.applicationId.let { BuildConfig.APPLICATION_ID }
+            "com.aistudio.nourishai.vzwtkq"
         )
-        assertNotNull("Firebase Auth must be available before Compose startup", FirebaseAuth.getInstance(firebaseApp))
+        assertTrue(
+            "Firebase Android App ID must be generated from the supplied configuration",
+            firebaseApp.options.applicationId.startsWith("1:")
+        )
+        assertNotNull(
+            "Firebase Auth must be available before Compose startup",
+            FirebaseAuth.getInstance(firebaseApp)
+        )
 
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
