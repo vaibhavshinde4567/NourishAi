@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,7 +17,7 @@ jobs:
   build:
     name: Build and verify Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout source
@@ -37,6 +35,50 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Require and validate Firebase configuration
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GOOGLE_SERVICES_JSON:-}" ]; then
+            echo "::error::Missing repository secret GOOGLE_SERVICES_JSON."
+            exit 1
+          fi
+          if [ -z "${FIREBASE_PROJECT_ID:-}" ]; then
+            echo "::error::Missing repository variable FIREBASE_PROJECT_ID."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+
+          path = Path("app/google-services.json")
+          try:
+              config = json.loads(path.read_text())
+          except Exception as exc:
+              sys.exit(f"Invalid GOOGLE_SERVICES_JSON: {exc}")
+
+          project_id = config.get("project_info", {}).get("project_id")
+          if project_id != os.environ["FIREBASE_PROJECT_ID"]:
+              sys.exit("Firebase project_id does not match FIREBASE_PROJECT_ID.")
+
+          package_name = "com.aistudio.nourishai.vzwtkq"
+          clients = config.get("client", [])
+          matches = [
+              client for client in clients
+              if client.get("client_info", {}).get("android_client_info", {}).get("package_name") == package_name
+          ]
+          if not matches:
+              sys.exit(f"google-services.json has no Android client for {package_name}.")
+
+          app_id = matches[0].get("client_info", {}).get("mobilesdk_app_id")
+          if not app_id or not app_id.startswith("1:"):
+              sys.exit("Matching Firebase Android client is missing a valid mobilesdk_app_id.")
+          print(f"Firebase config validated for {package_name} (project {project_id}).")
+          PY
+
       - name: Create local debug signing key
         run: |
           keytool -genkeypair -v \
@@ -52,16 +94,35 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
+      - name: Run unit tests
+        run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
+
       - name: Build debug APK
         run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
 
-      - name: Verify APK exists
+      - name: Verify Firebase resources in APK
         run: |
-          test -s app/build/outputs/apk/debug/app-debug.apk
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/aapt" dump resources "$APK" > /tmp/apk-resources.txt
+          grep -q "google_app_id" /tmp/apk-resources.txt
+          grep -q "project_id" /tmp/apk-resources.txt
+          echo "Firebase generated resources are present in the APK."
+          ls -lh "$APK"
 
-      - name: Upload APK build artifact
-        id: apk_upload
+      - name: Run startup test on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -no-audio -no-boot-anim
+          disable-animations: true
+          script: ./gradlew --no-daemon --stacktrace :app:connectedDebugAndroidTest
+
+      - name: Upload verified APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: NourishAI-Android-APK
@@ -69,11 +130,8 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Run unit tests
-        run: ./gradlew --no-daemon :app:testDebugUnitTest
-
       - name: Publish public Android download release
-        if: always() && steps.apk_upload.outcome == 'success' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
