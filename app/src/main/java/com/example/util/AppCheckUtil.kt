@@ -15,10 +15,11 @@ private const val DEBUG_STORE_PREFIX = "com.google.firebase.appcheck.debug.store
 private const val DEBUG_SECRET_KEY = "com.google.firebase.appcheck.debug.DEBUG_SECRET"
 private const val RECAPTCHA_SITE_KEY_RES = "recaptcha_site_key"
 
-fun configureAppCheck(context: Context, intent: Intent?) {
+fun configureAppCheck(context: Context, intent: Intent?): Boolean {
     try {
-        if (FirebaseApp.getApps(context).isEmpty()) {
-            FirebaseApp.initializeApp(context)
+        if (FirebaseApp.getApps(context).none { it.name == FirebaseApp.DEFAULT_APP_NAME }) {
+            Log.e(TAG, "Cannot configure App Check because the default FirebaseApp is unavailable.")
+            return false
         }
 
         if (BuildConfig.DEBUG) {
@@ -52,12 +53,16 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                     Log.d(TAG, "RecaptchaAppCheckProviderFactory installed.")
                 } else {
                     Log.e(TAG, "recaptcha_site_key resource string is blank.")
+                    return false
                 }
             } else {
                 Log.e(TAG, "recaptcha_site_key string resource not found in package.")
+                return false
             }
         }
+        return true
     } catch (e: Exception) {
         Log.e(TAG, "Failed to initialize Firebase App Check", e)
+        return false
     }
 }
