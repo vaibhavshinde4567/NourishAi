@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -51,7 +53,7 @@ jobs:
           fi
           printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
           python3 - <<'PY'
-          import json, os, sys
+          import json, os, re, sys
           from pathlib import Path
 
           path = Path("app/google-services.json")
@@ -63,8 +65,15 @@ jobs:
           project_id = config.get("project_info", {}).get("project_id")
           if project_id != os.environ["FIREBASE_PROJECT_ID"]:
               sys.exit("Firebase project_id does not match FIREBASE_PROJECT_ID.")
+          project_number = str(config.get("project_info", {}).get("project_number", ""))
+          if not project_number:
+              sys.exit("Firebase project configuration is missing project_number.")
 
-          package_name = "com.aistudio.nourishai.vzwtkq"
+          build_gradle = Path("app/build.gradle.kts").read_text()
+          app_id_match = re.search(r'applicationId\s*=\s*"([^"]+)"', build_gradle)
+          if not app_id_match:
+              sys.exit("Unable to read applicationId from app/build.gradle.kts.")
+          package_name = app_id_match.group(1)
           clients = config.get("client", [])
           matches = [
               client for client in clients
@@ -76,6 +85,8 @@ jobs:
           app_id = matches[0].get("client_info", {}).get("mobilesdk_app_id")
           if not app_id or not app_id.startswith("1:"):
               sys.exit("Matching Firebase Android client is missing a valid mobilesdk_app_id.")
+          if app_id.split(":")[1] != project_number:
+              sys.exit("Firebase Android App ID does not belong to the configured project.")
           print(f"Firebase config validated for {package_name} (project {project_id}).")
           PY
 

@@ -197,6 +197,22 @@ class StartupExperienceTest {
     }
 
     @Test
+    fun nourishAppRoot_missingFirebaseAuth_displaysConfigurationError() {
+        composeRule.setContent {
+            MyApplicationTheme {
+                NourishAppRoot(
+                    firebaseAuth = null,
+                    firebaseErrorMessage = "This APK is missing Firebase configuration."
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("firebase_configuration_error").assertIsDisplayed()
+        composeRule.onNodeWithText("Nourish AI couldn't start").assertIsDisplayed()
+        composeRule.onNodeWithText("This APK is missing Firebase configuration.").assertIsDisplayed()
+    }
+
+    @Test
     fun nourishAppRoot_authenticatedUser_transitionsFromStartupToDashboardPreservingNavigation() {
         runIoWithComposeLooper { signInTestUser() }
 

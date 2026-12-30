@@ -9,6 +9,8 @@ import com.example.data.fit.HealthConnectSyncWorker
 import com.example.notifications.NotificationScheduler
 import com.example.notifications.NourishNotificationWorker
 import com.example.util.AnalyticsLogger
+import com.example.util.CrashLogger
+import com.example.util.FirebaseInitializer
 import com.example.widget.WidgetUpdateWorker
 import okhttp3.OkHttpClient
 
@@ -20,7 +22,11 @@ import okhttp3.OkHttpClient
 class NourishApplication : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
-        AnalyticsLogger.initialize(this)
+        CrashLogger.install()
+        val firebaseApp = FirebaseInitializer.initialize(this).app
+        if (firebaseApp != null) {
+            AnalyticsLogger.initialize(this)
+        }
         runCatching {
             NourishNotificationWorker.ensureChannel(this)
             NotificationScheduler.scheduleAllEnabled(this)

@@ -1,6 +1,7 @@
 package com.example
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -29,27 +30,41 @@ import com.example.data.repository.NourishRepository
 import com.example.ui.MainAppNavigation
 import com.example.ui.auth.AuthManager
 import com.example.ui.auth.AuthScreen
+import com.example.ui.screens.FirebaseConfigurationErrorScreen
 import com.example.ui.screens.NourishStartupScreen
 import com.example.ui.theme.MyApplicationTheme
 import com.example.util.AnalyticsLogger
+import com.example.util.FirebaseInitializer
 import com.example.util.configureAppCheck
 import com.example.widget.WidgetSnapshotStore
-import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
 
 class MainActivity : ComponentActivity() {
     private var deepLinkRouteState = mutableStateOf<String?>(null)
+    private var firebaseAuthState = mutableStateOf<FirebaseAuth?>(null)
+    private var firebaseStartupErrorState = mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // STEP 1: Mandatory App Check & Analytics configuration before any UI or Firebase operations
-        configureAppCheck(this, intent)
-        AnalyticsLogger.initialize(applicationContext)
-        if (savedInstanceState == null) {
-            AnalyticsLogger.logAppOpen(applicationContext)
+        val firebaseResult = FirebaseInitializer.initialize(applicationContext)
+        val firebaseApp = firebaseResult.app
+        if (firebaseApp == null) {
+            firebaseStartupErrorState.value = firebaseResult.errorMessage
+                ?: "Firebase could not be initialized for this APK."
+        } else {
+            configureAppCheck(this, intent)
+            AnalyticsLogger.initialize(applicationContext)
+            try {
+                firebaseAuthState.value = FirebaseAuth.getInstance(firebaseApp)
+            } catch (exception: Exception) {
+                Log.e("MainActivity", "Unable to initialize Firebase Auth.", exception)
+                firebaseStartupErrorState.value = "Firebase Authentication could not be initialized."
+            }
+            if (savedInstanceState == null && firebaseAuthState.value != null) {
+                AnalyticsLogger.logAppOpen(applicationContext)
+            }
         }
         deepLinkRouteState.value = intent?.getStringExtra(WidgetSnapshotStore.EXTRA_DEEP_LINK_ROUTE)
 
@@ -58,6 +73,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             MyApplicationTheme {
                 NourishAppRoot(
+                    firebaseAuth = firebaseAuthState.value,
+                    firebaseErrorMessage = firebaseStartupErrorState.value,
                     initialRoute = deepLinkRouteState.value,
                     onDeepLinkConsumed = { deepLinkRouteState.value = null }
                 )
@@ -68,7 +85,9 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        configureAppCheck(this, intent)
+        if (firebaseAuthState.value != null) {
+            configureAppCheck(this, intent)
+        }
         intent.getStringExtra(WidgetSnapshotStore.EXTRA_DEEP_LINK_ROUTE)?.let { route ->
             deepLinkRouteState.value = route
         }
@@ -79,12 +98,18 @@ class MainActivity : ComponentActivity() {
 fun NourishAppRoot(
     initialRoute: String? = null,
     onDeepLinkConsumed: () -> Unit = {},
-    firebaseAuth: FirebaseAuth = Firebase.auth,
+    firebaseAuth: FirebaseAuth? = null,
+    firebaseErrorMessage: String = "Firebase configuration is unavailable. This APK cannot sign in.",
     showStartupOnLaunch: Boolean = true,
     startupDurationMillis: Long = 1950L,
     attemptSilentAutoSignIn: Boolean = true,
     repositoryFactory: (android.content.Context, String) -> NourishRepository = { ctx, _ -> NourishRepository(ctx) }
 ) {
+    if (firebaseAuth == null) {
+        FirebaseConfigurationErrorScreen(firebaseErrorMessage)
+        return
+    }
+
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var currentUser by remember(firebaseAuth) { mutableStateOf(firebaseAuth.currentUser) }
